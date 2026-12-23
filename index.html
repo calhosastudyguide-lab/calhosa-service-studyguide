@@ -1,0 +1,2673 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>California Hosa Study Guide — Middle School 2026–2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#000000',
+            surface: '#0a0a0a',
+            panel: '#111111',
+            elevated: '#181818',
+            borderline: '#222222',
+            borderbright: '#3a3a3a',
+            subtle: '#a3a3a3',
+            muted: '#737373'
+          },
+          fontFamily: {
+            sans: ['Libre Baskerville', 'Cormorant Garamond', 'Georgia', 'serif'],
+            serif: ['Cormorant Garamond', 'Libre Baskerville', 'Georgia', 'serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-obsidian text-white selection:bg-white selection:text-black">
+
+  <canvas id="water-surface-canvas" aria-hidden="true"></canvas>
+  <div id="water-finger-reticle" aria-hidden="true"></div>
+
+  <div class="fixed top-0 left-0 right-0 h-[2px] bg-borderline z-50 pointer-events-none">
+    <div id="scroll-progress" class="h-full bg-white w-0 transition-all duration-75"></div>
+  </div>
+
+  <header class="sticky top-0 z-40 bg-black/80 backdrop-blur-xl border-b border-borderline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#top" onclick="resetToOverview(event)" class="flex items-center gap-3 group">
+        <span class="relative flex h-2.5 w-2.5">
+          <span class="pulse-ring absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-white"></span>
+        </span>
+        <span class="text-sm sm:text-base font-semibold tracking-tight text-white group-hover:opacity-85 transition-opacity">
+          California Hosa Study Guide
+        </span>
+      </a>
+
+      <nav class="flex items-center gap-2 sm:gap-5">
+        <a href="#categories-section" onclick="resetToOverview(event, 'categories-section')" class="hidden sm:inline-block text-xs sm:text-sm text-subtle hover:text-white transition-colors px-2 py-1 rounded-lg">
+          Categories
+        </a>
+        <a href="#all-events-section" onclick="resetToOverview(event, 'all-events-section')" class="hidden sm:inline-block text-xs sm:text-sm text-subtle hover:text-white transition-colors px-2 py-1 rounded-lg">
+          All Events
+        </a>
+        <button type="button" onclick="openAIAssistant()" class="inline-flex items-center gap-2 text-xs sm:text-sm font-medium bg-white text-black hover:bg-neutral-200 px-3.5 py-2 rounded-full transition-all shadow-sm cursor-pointer">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M12 2v3m0 14v3M4.93 4.93l2.12 2.12m9.9 9.9l2.12 2.12M2 12h3m14 0h3M4.93 19.07l2.12-2.12m9.9-9.9l2.12-2.12" />
+          </svg>
+          <span>HOSA AI</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="relative observatory-water-veil">
+    <section class="relative border-b border-borderline pt-14 pb-16 sm:pt-20 sm:pb-24 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+          <div class="max-w-3xl space-y-5">
+            <div class="inline-flex items-center gap-2.5 text-xs font-mono uppercase tracking-[0.2em] text-muted border border-borderline bg-surface px-3.5 py-1.5 rounded-full">
+              <span>Cal-HOSA Middle School Division</span>
+              <span class="text-borderbright">•</span>
+              <span class="text-white">2026–2027 Season</span>
+            </div>
+
+            <h1 class="text-4xl sm:text-6xl lg:text-7xl font-semibold tracking-tight leading-[1.04] text-white">
+              California Hosa Study Guide
+            </h1>
+
+            <p class="text-base sm:text-lg text-subtle max-w-2xl leading-relaxed font-normal">
+              An observatory-grade competitive study system covering all 5 California HOSA Middle School pathways and all 16 events—complete with official 2026–2027 study guides, unique 50-question practice exams, interactive flashcards, and an analytical HOSA AI assistant.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3 sm:gap-4 shrink-0">
+            <div class="bg-surface border border-borderline rounded-2xl p-4 text-center">
+              <div class="text-2xl sm:text-3xl font-semibold font-mono text-white">5</div>
+              <div class="text-[11px] font-mono uppercase tracking-wider text-muted mt-1">Pathways</div>
+            </div>
+            <div class="bg-surface border border-borderline rounded-2xl p-4 text-center">
+              <div class="text-2xl sm:text-3xl font-semibold font-mono text-white">16</div>
+              <div class="text-[11px] font-mono uppercase tracking-wider text-muted mt-1">Events</div>
+            </div>
+            <div class="bg-surface border border-borderline rounded-2xl p-4 text-center">
+              <div class="text-2xl sm:text-3xl font-semibold font-mono text-white">800</div>
+              <div class="text-[11px] font-mono uppercase tracking-wider text-muted mt-1">Exam Qs</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-10 pt-6 border-t border-borderline/70 flex flex-wrap items-center gap-2" id="pathway-filter-bar">
+          <span class="text-xs font-mono uppercase tracking-wider text-muted mr-2">Filter Pathway:</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="event-workspace" class="hidden py-10 sm:py-14 px-4 sm:px-6 lg:px-8 border-b border-borderline bg-surface/60">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-borderline">
+          <div>
+            <button type="button" onclick="closeEventWorkspace()" class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-subtle hover:text-white border border-borderline hover:border-borderbright bg-panel px-3.5 py-2 rounded-full transition-all mb-4 cursor-pointer">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M19 12H5m7-7-7 7 7 7" />
+              </svg>
+              <span>Return to All Events</span>
+            </button>
+
+            <div class="flex flex-wrap items-center gap-2.5 mb-2">
+              <span id="workspace-category-badge" class="text-xs font-mono uppercase tracking-wider px-3 py-1 rounded-full bg-panel border border-borderline text-subtle"></span>
+              <span id="workspace-upload-badge" class="hidden text-xs font-mono uppercase tracking-wider px-3 py-1 rounded-full bg-white text-black font-medium"></span>
+            </div>
+
+            <h2 id="workspace-event-title" class="text-2xl sm:text-4xl font-semibold tracking-tight text-white"></h2>
+            <p id="workspace-event-summary" class="text-sm sm:text-base text-subtle mt-2 max-w-3xl"></p>
+          </div>
+
+          <div class="flex flex-wrap gap-2" id="workspace-format-pills"></div>
+        </div>
+
+        <div class="mt-6 flex flex-wrap gap-2 border-b border-borderline pb-4" role="tablist">
+          <button id="tab-btn-guide" type="button" role="tab" onclick="switchWorkspaceTab('guide')" class="workspace-tab-btn px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-white text-black transition-all cursor-pointer">
+            Event Study Guide
+          </button>
+          <button id="tab-btn-exam" type="button" role="tab" onclick="switchWorkspaceTab('exam')" class="workspace-tab-btn px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-panel text-subtle hover:text-white border border-borderline transition-all cursor-pointer">
+            50-Question Practice Exam
+          </button>
+          <button id="tab-btn-flashcards" type="button" role="tab" onclick="switchWorkspaceTab('flashcards')" class="workspace-tab-btn px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-panel text-subtle hover:text-white border border-borderline transition-all cursor-pointer">
+            Interactive Flashcards
+          </button>
+        </div>
+
+        <div class="mt-8">
+          <div id="tab-panel-guide" class="workspace-tab-panel space-y-6"></div>
+          <div id="tab-panel-exam" class="workspace-tab-panel hidden space-y-6"></div>
+          <div id="tab-panel-flashcards" class="workspace-tab-panel hidden space-y-6"></div>
+        </div>
+      </div>
+    </section>
+
+    <div id="main-directory-container">
+      <section id="categories-section" class="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 border-b border-borderline">
+        <div class="max-w-7xl mx-auto">
+          <div class="reveal-on-scroll flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <div>
+              <p class="text-xs font-mono uppercase tracking-[0.2em] text-muted mb-2">01 / Pathway Architecture</p>
+              <h2 class="text-2xl sm:text-4xl font-semibold tracking-tight text-white">California HOSA Middle School Categories</h2>
+            </div>
+            <p class="text-xs sm:text-sm text-muted max-w-md">
+              Select any category card to filter events or click any event below to open its full Study Guide, 50-Question Exam, and Flashcards.
+            </p>
+          </div>
+          <div id="categories-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+        </div>
+      </section>
+
+      <section id="all-events-section" class="py-14 sm:py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+          <div class="reveal-on-scroll flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-10">
+            <div>
+              <p class="text-xs font-mono uppercase tracking-[0.2em] text-muted mb-2">02 / Competitive Events Matrix</p>
+              <h2 class="text-2xl sm:text-4xl font-semibold tracking-tight text-white">All 16 Middle School Events</h2>
+            </div>
+            <div class="relative w-full lg:w-80">
+              <input id="event-search-input" type="text" oninput="renderEventsMatrix()" placeholder="Search events, rules, or formats..." class="w-full bg-surface border border-borderline focus:border-white rounded-full px-4 py-2.5 text-sm text-white placeholder-muted focus:outline-none transition-colors" />
+            </div>
+          </div>
+          <div id="events-grouped-container" class="space-y-14"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="hosa-ai-overlay" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-md flex justify-end">
+    <div class="w-full max-w-2xl bg-surface border-l border-borderline h-full flex flex-col justify-between shadow-2xl">
+      <div class="p-4 sm:p-5 border-b border-borderline bg-panel/70 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-white text-black flex items-center justify-center font-mono text-xs font-bold">AI</div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h3 class="text-sm sm:text-base font-semibold text-white tracking-tight">HOSA AI Observatory Assistant</h3>
+              <span class="text-[10px] font-mono uppercase tracking-widest px-2 py-0.5 rounded-full border border-borderbright text-subtle">Active</span>
+            </div>
+            <p class="text-xs text-muted">Ask anything about Cal-HOSA Middle School rules, domains, terminology, math, or events</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeAIAssistant()" aria-label="Close AI Assistant" class="p-2 rounded-xl border border-borderline hover:border-white text-subtle hover:text-white transition-colors cursor-pointer">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="px-4 sm:p-5 py-3 border-b border-borderline bg-black/50 flex items-center gap-2 overflow-x-auto">
+        <button type="button" onclick="sendSuggestedPrompt('What are the rules and dates for Extemporaneous Health Poster?')" class="shrink-0 text-xs font-mono bg-panel hover:bg-elevated border border-borderline text-subtle hover:text-white px-3 py-1.5 rounded-full transition-colors cursor-pointer">Extemporaneous Poster Rules</button>
+        <button type="button" onclick="sendSuggestedPrompt('Explain prefix vs suffix vs combining form rules in Medical Terminology')" class="shrink-0 text-xs font-mono bg-panel hover:bg-elevated border border-borderline text-subtle hover:text-white px-3 py-1.5 rounded-full transition-colors cursor-pointer">Medical Term Rules</button>
+        <button type="button" onclick="sendSuggestedPrompt('Which Middle School events require a digital upload for CE State Qualifier?')" class="shrink-0 text-xs font-mono bg-panel hover:bg-elevated border border-borderline text-subtle hover:text-white px-3 py-1.5 rounded-full transition-colors cursor-pointer">Digital Upload Events</button>
+        <button type="button" onclick="sendSuggestedPrompt('Give me the key conversion equivalents for Foundations of Medical Math')" class="shrink-0 text-xs font-mono bg-panel hover:bg-elevated border border-borderline text-subtle hover:text-white px-3 py-1.5 rounded-full transition-colors cursor-pointer">Medical Math Conversions</button>
+      </div>
+
+      <div id="ai-chat-messages" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4">
+        <div class="bg-panel border border-borderline rounded-2xl p-4 space-y-2">
+          <div class="flex items-center justify-between text-[11px] font-mono text-muted uppercase tracking-wider">
+            <span>HOSA Analytical Assistant</span>
+            <span>Ready</span>
+          </div>
+          <p class="text-sm text-white leading-relaxed">
+            Welcome to the California HOSA Study Guide AI. Ask about any of the 16 Middle School events, 2026–2027 test weights, digital upload requirements, medical terminology word parts, NOVA food classifications, Stop the Bleed protocols, or speech and display guidelines.
+          </p>
+        </div>
+      </div>
+
+      <form id="ai-chat-form" onsubmit="handleAISubmit(event)" class="p-4 sm:p-5 border-t border-borderline bg-panel/60">
+        <div class="flex items-center gap-2.5">
+          <input id="ai-prompt-input" type="text" placeholder="Ask a HOSA Middle School question..." autocomplete="off" class="flex-1 bg-black border border-borderline focus:border-white rounded-xl px-4 py-3 text-sm text-white placeholder-muted focus:outline-none transition-colors" />
+          <button type="submit" id="ai-send-btn" class="bg-white text-black hover:bg-neutral-200 font-medium text-sm px-4 sm:px-5 py-3 rounded-xl transition-colors cursor-pointer shrink-0">Send</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="border-t border-borderline bg-black py-10 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <p class="text-xs font-mono uppercase tracking-widest text-muted">California Hosa Study Guide • Middle School Observatory</p>
+          <p class="text-xs text-muted mt-1">
+            Educational reference compilation aligned with California HOSA Middle School competitive event structures and 2026–2027 study materials.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-subtle">
+          <a href="https://calhosa.org" target="_blank" rel="noopener noreferrer" class="hover:text-white underline underline-offset-4 transition-colors">California HOSA (calhosa.org)</a>
+          <a href="https://hosa.org/guidelines" target="_blank" rel="noopener noreferrer" class="hover:text-white underline underline-offset-4 transition-colors">HOSA Competitive Guidelines</a>
+          <a href="https://www.akc.org" target="_blank" rel="noopener noreferrer" class="hover:text-white underline underline-offset-4 transition-colors">AKC Breeds</a>
+          <a href="https://cfa.org" target="_blank" rel="noopener noreferrer" class="hover:text-white underline underline-offset-4 transition-colors">CFA Breeds</a>
+          <a href="https://www.ashp.org" target="_blank" rel="noopener noreferrer" class="hover:text-white underline underline-offset-4 transition-colors">ASHP Pharmacy</a>
+          <a href="https://www.nasm.org" target="_blank" rel="noopener noreferrer" class="hover:text-white underline underline-offset-4 transition-colors">NASM Healthy Living</a>
+        </div>
+      </div>
+      <div class="pt-4 border-t border-borderline/60 flex items-center justify-between">
+        <span class="text-[11px] font-mono tracking-wide text-subtle">Rushil Jilla</span>
+        <span class="text-[11px] font-mono text-muted">calhosa.org • hosa.org/guidelines</span>
+      </div>
+    </div>
+  </footer>
+
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    html, body {
+      background-color: #000000;
+      color: #ffffff;
+      font-family: 'Libre Baskerville', 'Cormorant Garamond', Georgia, serif;
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, .font-formal-display {
+      font-family: 'Cormorant Garamond', 'Libre Baskerville', Georgia, serif;
+      letter-spacing: -0.015em;
+    }
+    #water-surface-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      background-color: #000000;
+    }
+    header, main, footer, #hosa-ai-overlay { position: relative; z-index: 10; }
+    #hosa-ai-overlay { position: fixed; z-index: 50; }
+    .observatory-water-veil {
+      background: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.045) 0%, rgba(0, 0, 0, 0.35) 65%, rgba(0, 0, 0, 0.58) 100%);
+    }
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #000000; }
+    ::-webkit-scrollbar-thumb { background: #242424; border-radius: 9999px; border: 1px solid #141414; }
+    ::-webkit-scrollbar-thumb:hover { background: #404040; }
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
+    }
+    .reveal-on-scroll.is-visible { opacity: 1; transform: translateY(0); }
+    .perspective-1200 { perspective: 1200px; }
+    .transform-style-3d { transform-style: preserve-3d; transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+    .backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .rotate-y-180 { transform: rotateY(180deg); }
+    #water-finger-reticle {
+      position: fixed; top: 0; left: 0; width: 34px; height: 34px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow: inset 0 0 12px rgba(255, 255, 255, 0.08), 0 0 18px rgba(255, 255, 255, 0.06);
+      border-radius: 9999px; pointer-events: none; z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: width 0.22s ease, height 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
+    }
+    #water-finger-reticle.reticle-active {
+      width: 48px; height: 48px;
+      border-color: rgba(255, 255, 255, 0.52);
+      background-color: rgba(255, 255, 255, 0.04);
+    }
+    @media (hover: none), (pointer: coarse), (max-width: 768px) {
+      #water-finger-reticle { display: none !important; }
+    }
+    @keyframes blinkCursor { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    .typing-caret {
+      display: inline-block; width: 7px; height: 1.05em;
+      background-color: #ffffff; margin-left: 3px; vertical-align: text-bottom;
+      animation: blinkCursor 0.85s infinite;
+    }
+    @keyframes observatoryPulse {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      70% { transform: scale(1.45); opacity: 0; }
+      100% { transform: scale(1.45); opacity: 0; }
+    }
+    .pulse-ring { animation: observatoryPulse 2.4s cubic-bezier(0.24, 0, 0.38, 1) infinite; }
+  </style>
+
+  <script>
+    // =========================================================================
+    // 1. CATEGORIES & ALL 16 CALIFORNIA HOSA MIDDLE SCHOOL EVENTS DATA
+    // =========================================================================
+    const MAX_EXAM_QUESTIONS = 50;
+
+    const CATEGORIES = [
+      { id: 'health-science', code: 'CAT-01', name: 'Health Science Events', digitalUploadNote: 'Written test format across qualifiers and SLC.', description: 'Foundational knowledge in health careers, medical terminology word parts and body systems, reading comprehension, nutrition, and clinical math.' },
+      { id: 'health-professions', code: 'CAT-02', name: 'Health Professions Events', digitalUploadNote: 'Written test + Round 2 practical skills for top scorers.', description: 'Applied animal and pharmacy sciences combining 35-question written assessments with hands-on or simulated clinical skills.' },
+      { id: 'emergency-preparedness', code: 'CAT-03', name: 'Emergency Preparedness Events', digitalUploadNote: '**Digital Upload required for CE State Qualifying event', description: 'Life-saving emergency stabilization, Stop the Bleed, hazard readiness, and public health myth-busting presentations.' },
+      { id: 'leadership', code: 'CAT-04', name: 'Leadership Events', digitalUploadNote: '**Digital Upload required for CE State Qualifying event', description: 'Extemporaneous poster design, healthy living literacy, prepared speaking, and IDEA-classified speaking skills.' },
+      { id: 'teamwork', code: 'CAT-05', name: 'Teamwork Events', digitalUploadNote: '**Digital Upload required for CE State Qualifying event', description: 'Collaborative problem-solving, medical innovation exhibits, HOSA Bowl buzzer rounds, career displays, and community health teaching.' }
+    ];
+
+    const EVENTS = [
+      {
+        id: 'health-career-exploration',
+        categoryId: 'health-science',
+        categoryName: 'Health Science Events',
+        title: 'Health Career Exploration',
+        requiresDigitalUpload: false,
+        formats: ['CE State Qualifier Online 35Q Test 60 min', 'State (SLC) 35Q Test 60 min In-Person'],
+        summary: 'Middle School solo event exploring healthcare pathways, test domains, and career roles across Therapeutic, Diagnostic, Health Informatics, Support Services, and Biotechnology.',
+        studyGuide: {
+          overview: [
+            'Division & Entry: Middle School division only; solo event (1 competitor).',
+            'Test Format: 35 multiple-choice questions in a maximum of 60 minutes, plus one essay tiebreaker question written on the back of the test answer sheet (judged only if scores are tied).',
+            'Digital Upload: No.',
+            'Required Items & Dress Code: Photo ID and two #2 non-mechanical pencils with erasers; official HOSA uniform or proper business attire (bonus points awarded for proper dress).'
+          ],
+          domains: [
+            { name: 'Health Informatics', detail: 'Managing, storing, coding, analyzing, and protecting patient health data and health IT systems. Key concepts: EHRs vs. EMRs, data accuracy and confidentiality, medical coding/billing concepts, health data analytics, and interoperability across clinics/hospitals.' },
+            { name: 'Therapeutics', detail: 'Direct patient treatment, care plans, rehabilitation, medication management, and restoring or maintaining function. Key concepts: Nursing care, physician/PA/NP care, PT/OT/respiratory/speech therapies, pharmacy dispensing and medication safety, behavioral/mental health support, and nutrition therapy.' },
+            { name: 'Diagnostics', detail: 'Testing, imaging, and clinical measurements used to identify injuries, illnesses, or body conditions. Key concepts: Clinical laboratory testing (blood, microbiology, pathology), medical imaging (X-ray, ultrasound, CT, MRI), cardiac/pulmonary testing (ECG/EKG, spirometry), and specimen collection/handling.' },
+            { name: 'Support Services', detail: 'Facility operations, equipment maintenance, supply chain/sterilization, and safe environments that allow clinical teams to work. Key concepts: Sterile processing/central supply, biomedical equipment maintenance and calibration, environmental/sanitation services, dietary/food service operations, and healthcare facilities management.' },
+            { name: 'Biotechnology', detail: 'Using living systems, cells, genetics, and lab science to research diseases, develop medicines/vaccines, and build medical tools. Key concepts: Scientific method, cell/molecular biology and genetics, pharmaceutical/biologic development, clinical research and quality control, and lab biosafety.' },
+            { name: 'Communication', detail: 'Clear, accurate, and empathetic exchange of information between healthcare workers, patients, families, and colleagues. Key concepts: Active listening, verbal vs. nonverbal cues, plain language vs. medical jargon, cultural competence, overcoming communication barriers, and accurate reporting/documentation.' },
+            { name: 'Employability Skills', detail: 'Professional habits, workplace readiness, and career growth in healthcare settings. Key concepts: Punctuality, accountability, teamwork, adaptability, stress management, professional grooming/attire, resumes/interviews, and continuing education/licensure/certification.' },
+            { name: 'Healthcare Laws & Ethics', detail: 'Legal obligations and ethical principles governing safe, lawful, and respectful healthcare practice. Key concepts: Patient privacy and confidentiality (HIPAA principles), informed consent and patient rights, scope of practice boundaries, mandated reporting, and autonomy, beneficence, nonmaleficence, and justice.' },
+            { name: 'Safety & Infection Control', detail: 'Preventing disease transmission, workplace injuries, falls, electrical hazards, and fires. Key concepts: Chain of infection, hand hygiene, Standard and Transmission-Based Precautions (contact, droplet, airborne), PPE selection/donning/doffing, sharps/biohazard disposal, and body mechanics.' },
+            { name: 'Lifespan Development', detail: 'Physical, cognitive, emotional, and social growth from infancy through older adulthood. Key concepts: Developmental stages, age-appropriate communication and care adaptations, and how health risks and needs change over time.' }
+          ],
+          careerPathways: [
+            { pathway: 'Therapeutic Services', roles: 'Registered Nurse (RN), LPN/LVN, Certified Nursing Assistant (CNA), Medical Assistant (MA), Physician, Physician Assistant (PA), Physical Therapist (PT), Occupational Therapist (OT), Respiratory Therapist (RT), Pharmacist, Pharmacy Technician, Registered Dietitian (RDN), EMT/Paramedic, Veterinarian.' },
+            { pathway: 'Diagnostic Services', roles: 'Medical Laboratory Scientist/Technician, Phlebotomist, Radiologic Technologist (X-ray), Diagnostic Medical Sonographer (Ultrasound), MRI/CT Technologist, Cardiovascular/ECG Technologist, EEG Technologist.' },
+            { pathway: 'Health Informatics & Health Information', roles: 'Health Information Technician, Medical Coder/Biller, Health Data Analyst, EHR Implementation Specialist, Telehealth Coordinator, Patient Access Representative, Health Services Administrator.' },
+            { pathway: 'Support Services', roles: 'Biomedical Equipment Technician (BMET), Central Service/Sterile Processing Technician, Environmental Services Specialist, Dietary/Food Service Worker, Patient Transporter, Medical Interpreter.' },
+            { pathway: 'Biotechnology Research & Development', roles: 'Biomedical Scientist, Microbiologist, Geneticist, Biomanufacturing Technician, Biomedical Engineer, Clinical Research Coordinator, Quality Control Specialist.' }
+          ],
+          studyTips: [
+            'Diagnostic roles identify or measure conditions (labs, imaging, ECG); Therapeutic roles treat, rehabilitate, or dispense medication.',
+            'Match workplace dilemmas cleanly: privacy/consent/scope = Laws & Ethics; PPE/isolation/sharps = Safety & Infection Control.'
+          ]
+        }
+      },
+      {
+        id: 'foundations-of-medical-terminology',
+        categoryId: 'health-science',
+        categoryName: 'Health Science Events',
+        title: 'Foundations of Medical Terminology',
+        requiresDigitalUpload: false,
+        formats: ['CE State Qualifier Online 35Q Test 60 min', 'State (SLC) 35Q Test 60 min In-Person'],
+        summary: 'Complete 2026–2027 Master Reference covering prefixes, suffixes, root words/combining forms, body systems, specialists, word-building & pluralization rules, look-alike traps, and spelling tiebreakers.',
+        studyGuide: {
+          overview: [
+            'Test Architecture: Prefixes, suffixes, root words/combining forms, body systems, specialists, word-building rules, Latin/Greek plurals, look-alike terms, and exact-spelling tiebreakers.',
+            'Word-Building Rules: Drop combining vowel "o" before a vowel suffix (gastr/o + -itis = gastritis); keep "o" before a consonant suffix (hepat/o + -megaly = hepatomegaly); keep "o" between two roots (gastr/o + enter/o = gastroenterology).',
+            'Decoding Order: Read suffix first, then prefix (if present), then root/combining form.'
+          ],
+          prefixes: [
+            ['a- / an-', 'without, lack of, absence of', 'apnea / anemia', 'temporary absence of breathing / deficiency of red blood cells or hemoglobin'],
+            ['ab-', 'away from', 'abduction', 'movement of a limb away from the body midline'],
+            ['ad-', 'toward, near', 'adduction', 'movement of a limb toward the body midline'],
+            ['anti-', 'against, opposing', 'antibiotic', 'agent that destroys or inhibits microorganisms'],
+            ['auto-', 'self', 'autoimmune', 'immune response directed against the body's own tissues'],
+            ['bi-', 'two, twice, both sides', 'bilateral', 'affecting or occurring on both sides'],
+            ['brady-', 'slow', 'bradycardia', 'abnormally slow heart rate'],
+            ['dys-', 'painful, difficult, abnormal, disordered', 'dysphagia', 'difficulty or pain when swallowing'],
+            ['ecto- / exo-', 'outside, outer, external', 'ectopic', 'occurring outside the normal anatomical location'],
+            ['endo-', 'within, inner lining', 'endocarditis', 'inflammation of the inner lining of the heart'],
+            ['epi-', 'upon, over, above', 'epidermis', 'outermost layer of skin over the dermis'],
+            ['eu-', 'normal, good, healthy', 'eupnea', 'normal, unlabored breathing'],
+            ['hemi-', 'half', 'hemiplegia', 'paralysis affecting one half of the body'],
+            ['hyper-', 'excessive, above normal', 'hypertension', 'persistently elevated blood pressure'],
+            ['hypo-', 'deficient, below normal, beneath', 'hypoglycemia', 'abnormally low blood glucose level'],
+            ['inter-', 'between', 'intercostal', 'located between the ribs'],
+            ['intra-', 'within, inside', 'intravenous', 'within a vein'],
+            ['macro-', 'abnormally large', 'macrocyte', 'abnormally large red blood cell'],
+            ['micro-', 'small, microscopic', 'microscope', 'instrument used to view tiny structures'],
+            ['neo-', 'new', 'neonate', 'newborn infant during the first 28 days'],
+            ['pan-', 'all, entire', 'pancytopenia', 'deficiency of all cellular blood elements'],
+            ['para-', 'beside, near, abnormal, alongside', 'paraplegia', 'paralysis of the lower body and legs'],
+            ['peri-', 'around, surrounding', 'pericardium', 'membranous sac surrounding the heart'],
+            ['poly-', 'many, excessive', 'polyuria', 'passage of excessive amounts of urine'],
+            ['post-', 'after, following', 'postoperative', 'occurring after a surgical procedure'],
+            ['pre- / pro-', 'before, in front of', 'prenatal', 'occurring before birth'],
+            ['retro-', 'backward, behind', 'retroperitoneal', 'located behind the peritoneal cavity'],
+            ['sub-', 'under, below, beneath', 'subcutaneous', 'beneath the layers of the skin'],
+            ['tachy-', 'fast, rapid', 'tachycardia', 'abnormally rapid heart rate'],
+            ['trans-', 'across, through', 'transdermal', 'administered across unbroken skin']
+          ],
+          suffixes: [
+            ['-algia / -dynia', 'pain', 'neuralgia / cardiodynia', 'pain along a nerve / heart pain'],
+            ['-centesis', 'surgical puncture to aspirate fluid', 'amniocentesis', 'puncture of the amniotic sac to withdraw fluid'],
+            ['-desis', 'surgical binding or fusion', 'arthrodesis', 'surgical immobilization and fusion of a joint'],
+            ['-ectasis', 'dilation or stretching', 'bronchiectasis', 'chronic widening or dilation of bronchi'],
+            ['-ectomy', 'surgical excision or removal', 'appendectomy', 'surgical removal of the vermiform appendix'],
+            ['-edema', 'fluid accumulation, swelling', 'lymphedema', 'swelling caused by impaired lymph drainage'],
+            ['-emesis', 'vomiting', 'hematemesis', 'vomiting of blood'],
+            ['-emia', 'blood condition', 'leukemia', 'malignant condition of white blood cells'],
+            ['-gram', 'recorded image or tracing', 'electrocardiogram', 'graphic tracing of cardiac electrical activity'],
+            ['-graphy', 'process of recording or imaging', 'mammography', 'radiographic imaging of the breast'],
+            ['-iasis', 'abnormal presence or condition', 'cholelithiasis', 'presence or formation of gallstones'],
+            ['-itis', 'inflammation', 'arthritis', 'inflammation of one or more joints'],
+            ['-lith', 'stone or calculus', 'nephrolith', 'calculus formed within the kidney'],
+            ['-lysis', 'breakdown, destruction, or separation', 'thrombolysis', 'dissolution or breakdown of a blood clot'],
+            ['-malacia', 'abnormal softening', 'osteomalacia', 'softening of bone tissue'],
+            ['-megaly', 'abnormal enlargement', 'hepatomegaly', 'abnormal enlargement of the liver'],
+            ['-oma', 'tumor, mass, or swelling', 'melanoma', 'malignant tumor of melanin-producing cells'],
+            ['-osis', 'abnormal condition or increase', 'leukocytosis', 'abnormally elevated white blood cell count'],
+            ['-ostomy', 'creation of a surgical opening', 'colostomy', 'surgical opening from the colon to the abdominal wall'],
+            ['-otomy', 'surgical incision into', 'tracheotomy', 'incision made into the trachea'],
+            ['-pathy', 'disease process or disorder', 'neuropathy', 'disease or dysfunction of peripheral nerves'],
+            ['-penia', 'deficiency or abnormal decrease', 'thrombocytopenia', 'abnormally low platelet count in blood'],
+            ['-phagia', 'eating or swallowing', 'dysphagia', 'difficulty or discomfort when swallowing'],
+            ['-phasia', 'speech or language', 'aphasia', 'loss or impairment of speech/language ability'],
+            ['-phobia', 'irrational fear or aversion', 'photophobia', 'abnormal visual discomfort or intolerance to light'],
+            ['-plasty', 'surgical repair or reconstruction', 'rhinoplasty', 'surgical reshaping or repair of the nose'],
+            ['-plegia', 'paralysis', 'quadriplegia', 'paralysis of all four limbs'],
+            ['-pnea', 'breathing or respiration', 'dyspnea', 'shortness of breath or labored breathing'],
+            ['-rrhage', 'rapid or profuse bleeding', 'hemorrhage', 'heavy or uncontrolled bleeding'],
+            ['-rrhaphy', 'surgical suturing', 'herniorrhaphy', 'surgical repair of a hernia using sutures'],
+            ['-rrhea', 'excessive flow or discharge', 'rhinorrhea', 'thin nasal discharge'],
+            ['-sclerosis', 'abnormal hardening', 'arteriosclerosis', 'thickening and hardening of arterial walls'],
+            ['-scopy', 'visual examination with a scope', 'colonoscopy', 'endoscopic visual exam of the large intestine'],
+            ['-spasm', 'sudden involuntary contraction', 'bronchospasm', 'sudden constriction of smooth muscle in bronchi'],
+            ['-stasis', 'stopping or controlling flow', 'hemostasis', 'arrest of bleeding'],
+            ['-stenosis', 'abnormal narrowing', 'pyloric stenosis', 'narrowing of the pyloric outlet of the stomach'],
+            ['-tripsy', 'surgical crushing', 'lithotripsy', 'crushing of stones using shockwaves'],
+            ['-trophy', 'nourishment or tissue growth', 'atrophy', 'wasting or decrease in size of a tissue or organ'],
+            ['-uria', 'urine condition or urination', 'hematuria', 'presence of blood in the urine']
+          ],
+          roots: [
+            ['Cardiovascular', 'cardi/o, angi/o, arteri/o, ven/o, phleb/o, ather/o, thromb/o, hem/o, hemat/o', 'heart, vessel, artery, vein, plaque/fatty paste, clot, blood', 'atherosclerosis (plaque hardening in arteries), phlebotomy (venipuncture)'],
+            ['Respiratory', 'pulmon/o, pneum/o, bronch/o, trache/o, laryng/o, pharyng/o, rhin/o, nas/o, alveol/o, thorac/o', 'lung, air/lung, bronchus, trachea, larynx, pharynx, nose, air sac, chest', 'bronchospasm (airway muscle spasm), thoracentesis (pleural fluid puncture)'],
+            ['Digestive', 'gastr/o, enter/o, col/o, hepat/o, cholecyst/o, pancreat/o, esophag/o, proct/o, lip/o', 'stomach, small intestine, colon, liver, gallbladder, pancreas, esophagus, rectum/anus, fat', 'cholecystectomy (gallbladder removal), hepatomegaly (liver enlargement)'],
+            ['Musculoskeletal', 'oste/o, arthr/o, chondr/o, my/o, muscul/o, ten/o, tendin/o, myel/o, cost/o, crani/o, spondyl/o', 'bone, joint, cartilage, muscle, tendon, bone marrow/spinal cord, rib, skull, vertebra', 'arthrodesis (joint fusion), tenorrhaphy (tendon suturing)'],
+            ['Nervous & Senses', 'neur/o, encephal/o, cerebr/o, mening/o, ophthalm/o, ocul/o, retin/o, ot/o, myring/o, blephar/o', 'nerve, brain, cerebrum, meninges, eye, retina, ear, eardrum, eyelid', 'myringotomy (eardrum incision), blepharoptosis (drooping upper eyelid)'],
+            ['Urinary & Endocrine', 'nephr/o, ren/o, cyst/o, pyel/o, ureter/o, urethr/o, glyc/o, thyr/o, adren/o, kal/i, natr/o', 'kidney, bladder, renal pelvis, ureter, urethra, sugar/glucose, thyroid, adrenal, potassium, sodium', 'pyelonephritis (kidney/renal pelvis inflammation), hypokalemia (low potassium)']
+          ],
+          otherTerms: [
+            'Anatomical Planes & Positions: Sagittal/midsagittal divides left and right; frontal/coronal divides anterior and posterior; transverse/horizontal divides superior and inferior; supine (lying face up) vs. prone (lying face down).',
+            'Pluralization Rules: -a -> -ae (vertebra -> vertebrae); -us -> -i (bronchus -> bronchi); -um -> -a (bacterium -> bacteria); -is -> -es (diagnosis -> diagnoses); -ix/-ex -> -ices (appendix -> appendices); -nx -> -nges (phalanx -> phalanges).',
+            'Common Look-Alikes: Ileum (distal small intestine) vs. ilium (pelvic bone); ureter (kidney to bladder) vs. urethra (bladder to outside); dysphagia (swallowing difficulty) vs. dysphasia (language/speech impairment).'
+          ]
+        }
+      },
+      {
+        id: 'foundations-of-medical-reading',
+        categoryId: 'health-science',
+        categoryName: 'Health Science Events',
+        title: 'Foundations of Medical Reading',
+        requiresDigitalUpload: false,
+        formats: ['CE State Qualifier Online 35Q Test 60 min', 'State (SLC) 35Q Test 60 min In-Person'],
+        summary: 'Tests reading comprehension, factual recall, synthesis, and analysis across three 2026–2027 books: Scene of the Crime (HP Newquist), The Student Leadership Challenge (Kouzes & Posner), and Ultra-Processed People (Chris Van Tulleken).',
+        studyGuide: {
+          overview: [
+            'Division & Entry: Middle School division only; solo competitor (1 competitor per entry).',
+            'Written Test Format: 35 multiple-choice questions in a maximum of 60 minutes, divided roughly evenly across the three books (11–12 questions per book).',
+            'Tiebreaker & Supplies: One essay tiebreaker on the back of the answer sheet (judged only if tied). Bring photo ID and two non-mechanical #2 pencils.'
+          ],
+          books: [
+            {
+              title: 'Scene of the Crime: Tracking Down Criminals with Forensic Science (HP Newquist)',
+              points: [
+                'Evidence & Chain of Custody: Documenting, photographing, and sketching before moving physical items prevents contamination and preserves chain of custody.',
+                'Trace & Pattern Evidence: Fibers, hair, soil, paint, glass, tool marks, and friction-ridge patterns (loops, whorls, arches) connect evidence to sources.'
+              ]
+            },
+            {
+              title: 'The Student Leadership Challenge (James M. Kouzes & Barry Z. Posner)',
+              points: [
+                'Five Practices: Model the Way (clarify values and set the example), Inspire a Shared Vision (envision the future and enlist others), Challenge the Process (seek opportunities and take small risks), Enable Others to Act (build trust and strengthen others), Encourage the Heart (recognize contributions and celebrate wins).'
+              ]
+            },
+            {
+              title: 'Ultra-Processed People (Chris Van Tulleken)',
+              points: [
+                'NOVA Classification: Group 1 Unprocessed/minimally processed whole foods; Group 2 Processed culinary ingredients (oils, butter, sugar, salt); Group 3 Processed foods (simple preserved/baked items); Group 4 Ultra-processed foods (industrial formulations with cosmetic/industrial additives such as emulsifiers, stabilizers, artificial flavors/colors, and protein isolates).'
+              ]
+            }
+          ],
+          studyTips: [
+            'Distinguish NOVA Group 3 (simple processed foods) from Group 4 (industrial ultra-processed formulations with additives not used in home kitchens).'
+          ]
+        }
+      },
+      {
+        id: 'foundations-of-nutrition',
+        categoryId: 'health-science',
+        categoryName: 'Health Science Events',
+        title: 'Foundations of Nutrition',
+        requiresDigitalUpload: false,
+        formats: ['CE State Qualifier Online 35Q Test 60 min', 'State (SLC) 35Q Test 60 min In-Person'],
+        summary: 'Middle School solo event testing macronutrients, vitamins and minerals, fluid/electrolyte balance, lifespan nutrition, digestion and metabolism, cultural influences, food allergies/illnesses, and medical nutrition therapy.',
+        studyGuide: {
+          overview: [
+            'Division & Entry: Middle School division only; solo competitor (1 competitor).',
+            'Written Test Format: 35 multiple-choice questions in a maximum of 60 minutes, plus one essay tiebreaker question on the back of the answer sheet (judged only if scores are tied).',
+            'Digital Upload: None required. Bring photo ID and two non-mechanical #2 pencils; official HOSA uniform or proper business attire earns bonus points.'
+          ],
+          domains: [
+            {
+              name: 'Macronutrients: Carbohydrates, Fats & Proteins',
+              detail: 'Carbohydrates supply ~4 kcal/g (monosaccharides: glucose, fructose, galactose; disaccharides: sucrose, lactose, maltose; polysaccharides: starch, glycogen, soluble & insoluble fiber). Fats/lipids supply ~9 kcal/g (triglycerides, phospholipids, cholesterol; saturated vs. unsaturated, omega-3/omega-6, and trans fats). Proteins supply ~4 kcal/g (amino acids, essential vs. nonessential, complete vs. complementary proteins).'
+            },
+            {
+              name: 'Vitamins & Minerals',
+              detail: 'Fat-soluble vitamins (A: vision/epithelial health; D: calcium balance/bone mineralization; E: antioxidant protection; K: blood clotting) contrast with water-soluble vitamins (C: collagen/iron absorption; B-complex including thiamin, riboflavin, niacin, B6, folate, and B12). Key minerals include calcium, phosphorus, magnesium, sodium, potassium, chloride, iron, iodine, and zinc.'
+            },
+            {
+              name: 'Water, Fluid & Electrolyte Balance',
+              detail: 'Water serves as a solvent, transport medium, temperature regulator, and cushion/lubricant. Fluid balance depends on matching intake to output across urine, sweat, respiration, and stool; sodium and chloride predominate extracellularly, while potassium predominates intracellularly.'
+            },
+            {
+              name: 'Nutrition Through the Lifespan',
+              detail: 'Pregnancy and lactation increase needs for folate, iron, calcium, iodine, and protein while requiring avoidance of alcohol and unsafe foods. Infants generally begin complementary solid foods around 6 months and must not receive honey before 12 months due to infant botulism risk. Older adults experience lower basal metabolic rate, higher protein needs to counter muscle loss, blunted thirst, and altered vitamin B12 absorption.'
+            },
+            {
+              name: 'Digestion, Absorption & Metabolism',
+              detail: 'Digestion starts in the mouth (mastication, salivary amylase), passes through the esophagus via peristalsis into the stomach (gastric acid, pepsin), and continues in the small intestine where pancreatic enzymes and bile salts (emulsifying fats) prepare nutrients for absorption through villi and microvilli. Catabolism breaks down molecules for energy; anabolism synthesizes complex molecules.'
+            },
+            {
+              name: 'Cultural & Religious Influences, Food Safety & Allergies',
+              detail: 'Dietary practices reflect cultural traditions, family customs, and religious rules (such as halal or kosher standards). Foodborne illness prevention relies on Clean, Separate, Cook, and Chill. True food allergies involve an immune response that can trigger anaphylaxis, whereas food intolerances (such as lactose intolerance) do not involve an allergic immune reaction.'
+            },
+            {
+              name: 'Medical Nutrition Therapy (MNT)',
+              detail: 'Dietary therapy adapts to clinical conditions: consistent carbohydrate timing and fiber for diabetes; reduced saturated/trans fats and sodium for cardiovascular disease; tailored fluid, sodium, potassium, phosphorus, and protein limits for renal disease; strict gluten avoidance for celiac disease; and thickened liquids or modified textures for dysphagia.'
+            }
+          ],
+          studyTips: [
+            'Know exact energy densities: carbohydrates = 4 kcal/g, proteins = 4 kcal/g, fats = 9 kcal/g.',
+            'Remember that food allergy is immune-mediated (anaphylaxis risk), whereas lactose intolerance is a digestive enzyme issue without an allergic immune reaction.'
+          ]
+        }
+      },
+      {
+        id: 'foundation-of-medical-math',
+        categoryId: 'health-science',
+        categoryName: 'Health Science Events',
+        title: 'Foundation of Medical Math',
+        requiresDigitalUpload: false,
+        formats: ['CE State Qualifier Online 35Q Test 60 min', 'State (SLC) 35Q Test 60 min In-Person'],
+        summary: 'Renamed Foundations of Medical Math for 2026–2027. Covers metric/household conversions, ratios and proportions, dimensional analysis, safe decimal rounding, and Fahrenheit/Celsius formulas.',
+        studyGuide: {
+          overview: [
+            'Division & Entry: Middle School division only; solo competitor (1 competitor).',
+            'Written Test Format: 35 questions in a maximum of 60 minutes (fill-in-the-blank format on ILC test; no digital upload required). HOSA provides a handheld calculator and reference chart.'
+          ],
+          conversions: [
+            'Metric Equivalents: 1 m = 100 cm = 1000 mm; 1 kg = 1000 g; 1 g = 1000 mg; 1 mg = 1000 mcg; 1 L = 1000 mL; 1 cm^3 (cc) = 1 mL.',
+            'Household & Weight Equivalents: 1 kg ≈ 2.2 lb; 1 lb = 16 oz; 1 cup = 8 oz ≈ 240 mL; 1 oz ≈ 30 mL; 1 tbsp ≈ 15 mL; 1 tsp ≈ 5 mL; 1 mL ≈ 15 drops (gtts); 1 in = 2.54 cm.',
+            'Temperature Formulas: °C = (°F - 32) × 5/9 and °F = (°C × 9/5) + 32.',
+            'Safe Decimal Formatting: Always include a leading zero before decimals less than 1 (0.5 mg, not .5 mg) and never add trailing zeros to whole numbers (5 mg, not 5.0 mg).'
+          ],
+          studyTips: [
+            'Set up ratios or dimensional analysis so units cancel cleanly and avoid rounding intermediate steps.'
+          ]
+        }
+      },
+      {
+        id: 'foundations-of-veterinary-science',
+        categoryId: 'health-professions',
+        categoryName: 'Health Professions Events',
+        title: 'Foundations of Veterinary Science',
+        requiresDigitalUpload: false,
+        formats: ['CE State Qualifier Online 35Q Test 60 min', 'State (SLC) 35Q Test 60 min In-Person', 'Top Scorers advance to RD2 Skills In-Person'],
+        summary: 'Small and large animal veterinary science covering anatomy/physiology, disease prevention, emergency first aid, basic nutrition, clinical practice, safety, and veterinary careers plus Round 2 practical skills.',
+        studyGuide: {
+          overview: [
+            'Division & Entry: Middle School division only; solo competitor (1 competitor).',
+            'Two-Round Structure: Round 1 = 35 multiple-choice questions in max 60 minutes. Round 2 = Top scorers advance to practical skills based on a confidential scenario.'
+          ],
+          domains: [
+            { name: 'Anatomy & Physiology', detail: 'Anatomical directional terms (dorsal, ventral, cranial, caudal, rostral, medial, lateral, proximal, distal) and digestive systems: monogastric (dogs, cats, swine), ruminant four-compartment stomach (rumen, reticulum, omasum, abomasum in cattle, sheep, goats), and hindgut fermenters (horses, rabbits).' },
+            { name: 'Disease Prevention & Zoonoses', detail: 'Distinguishing infectious (viral, bacterial, fungal, parasitic) from non-infectious conditions, preventing zoonotic diseases transmitted between animals and humans, and applying vaccination, parasite control, and isolation.' },
+            { name: 'Emergency Care, Safety & Careers', detail: 'Checking mucous membrane (gum) color, respiratory effort, hemorrhage, bloat, heat stress, and shock; reading animal body language to avoid bites, scratches, or kicks; and knowing veterinary roles (DVM/VMD, veterinary technician, veterinary assistant).' }
+          ],
+          skills: [
+            'Skill I: Companion Animal Breed/Species ID (8 min) — Identifying AKC dog breeds and CFA cat breeds.',
+            'Skill II: Abrasion Wound Care — Dog or Cat (7 min) — Protecting the wound during clipping, flushing with warm water or saline, and dressing cleanly.',
+            'Skill III: Paw Pad Wound Care — Dog or Cat (7 min) — Cleaning the paw pad and securing a bandage without impairing circulation.'
+          ],
+          studyTips: [
+            'Keep ruminant stomach chambers in order (rumen, reticulum, omasum, abomasum) and practice safe animal handling cues.'
+          ]
+        }
+      },
+      {
+        id: 'foundations-of-pharmacy-science',
+        categoryId: 'health-professions',
+        categoryName: 'Health Professions Events',
+        title: 'Foundations of Pharmacy Science NEW',
+        requiresDigitalUpload: false,
+        formats: ['CE State Qualifier Online 35Q Test 60 min', 'State (SLC) 35Q Test 60 min In-Person', 'Top Scorers advance to RD2 Skills In-Person'],
+        summary: 'New 2026–2027 Middle School event sponsored by ASHP covering pharmacy settings and roles, law/ethics/safety, terminology/abbreviations, dosage forms/routes, concentrations/dilutions, and disorders/treatments.',
+        studyGuide: {
+          overview: [
+            'New for 2026–2027 (Sponsored by ASHP): Middle School solo event (1 competitor).',
+            'Two-Round Structure: Round 1 = 35 multiple-choice questions in max 60 minutes. Round 2 = Top scorers advance to practical skills based on a confidential scenario.'
+          ],
+          domains: [
+            { name: 'Pharmacy Settings, Law, Ethics & Safety', detail: 'Community/retail, hospital/health-system, long-term care, and mail-order settings; pharmacist (PharmD) vs. pharmacy technician responsibilities; patient privacy, prescription accuracy, hand hygiene, PPE, and preventing look-alike/sound-alike medication errors.' },
+            { name: 'Terminology, Dosage Forms, Routes & Calculations', detail: 'Pharmacokinetics (ADME: absorption, distribution, metabolism, excretion) vs. pharmacodynamics; oral tablets/capsules/liquids, topicals, inhalers, and injectables; why extended-release or enteric-coated tablets should not be crushed unless approved; and ratio/proportion dosage calculations.' }
+          ],
+          skills: [
+            'Pill Identification & Medication History — Identifying listed medications and gathering accurate patient medication/allergy histories.',
+            'Handwashing & Full PPE — Performing thorough hand hygiene and donning/doffing full PPE without self-contamination.'
+          ],
+          studyTips: [
+            'Remember ADME (absorption, distribution, metabolism, excretion) and check decimal safety rules on every dose calculation.'
+          ]
+        }
+      },
+      {
+        id: 'life-threatening-situations',
+        categoryId: 'emergency-preparedness',
+        categoryName: 'Emergency Preparedness Events',
+        title: 'Life Threatening Situations',
+        requiresDigitalUpload: true,
+        formats: ['CE State Qualifier Online 35Q Test 60 min', 'State (SLC) 35Q Test 60 min In-Person', 'Top Scorers advance to RD2 Skills In-Person'],
+        summary: 'Emergency response and stabilization for Middle School solo competitors covering Stop the Bleed, scene safety, calling 911, comforting victims, positioning, violent situations, and emergency preparedness.',
+        studyGuide: {
+          overview: [
+            'Division & Entry: Middle School division only; solo competitor (1 competitor).',
+            'Two-Round Structure: Round 1 = 35 multiple-choice questions in max 60 minutes. Round 2 = Top scorers advance to skills assessment based on a confidential scenario.'
+          ],
+          domains: [
+            { name: 'Stop the Bleed & Emergency Stabilization', detail: 'Applying firm direct pressure with sterile gauze, packing deep wounds when indicated, and placing a limb tourniquet proximal to bleeding (avoiding joints) tightened until bleeding stops. Always check scene safety first, give exact location first when calling 911, and stay on the line until released by dispatch.' },
+            { name: 'Positioning, Violent Situations & Hazard Readiness', detail: 'Keeping suspected head/neck/spine injuries still; placing an unresponsive breathing person without suspected spinal injury in a side-lying recovery position; using Run, Hide, Fight appropriately in violent emergencies; and practicing Drop, Cover, and Hold On during earthquakes.' }
+          ],
+          skills: [
+            'Skill I: Call 911 (8 min) — Reporting exact location, incident details, number injured, and breathing/bleeding status.',
+            'Skill II: Stop the Bleed — Extremity (7 min) — Gloving, direct pressure/gauze, and proper tourniquet application.',
+            'Skill III: Position the Unconscious Injured (3 min) & Skill IV: Violent Situation Response (5 min).'
+          ],
+          studyTips: [
+            'Never put a tourniquet over a joint or around the neck, and never move a suspected spinal injury unless immediate danger forces it.'
+          ]
+        }
+      },
+      {
+        id: 'public-health',
+        categoryId: 'emergency-preparedness',
+        categoryName: 'Emergency Preparedness Events',
+        title: 'Public Health **',
+        requiresDigitalUpload: true,
+        formats: ['CE Qualifier Digital Upload', 'No Digital UPLOAD SLC', 'State SLC Presentation Appt time'],
+        summary: 'Team event (2–6 competitors) for 2026–2027 on "Fact-Check Your Feed: Taking Down Health Myths Before They Spread."',
+        studyGuide: {
+          overview: [
+            'Team Size & Format: Middle School division; 2–6 competitors per team.',
+            '2026–2027 Topic: "Fact-Check Your Feed: Taking Down Health Myths Before They Spread."'
+          ],
+          keyConcepts: [
+            'Levels of Prevention & Myth Evaluation: Primordial prevention (upstream social/environmental conditions), Primary prevention (preventing disease before onset, such as vaccination), Secondary prevention (early detection/screening), and Tertiary prevention (rehabilitation/managing established disease). Evaluate online claims using credible health agencies and peer-reviewed evidence rather than sensational hooks.'
+          ],
+          studyTips: [
+            'Ensure every team member speaks during the presentation and tie verification steps to a specific community group.'
+          ]
+        }
+      },
+      {
+        id: 'extemporaneous-health-poster',
+        categoryId: 'leadership',
+        categoryName: 'Leadership Events',
+        title: 'Extemporaneous Health Poster**',
+        requiresDigitalUpload: true,
+        formats: ['CA Modified Event for CE State Qualifier', 'CE Qualifier ZOOM + Digital Upload on Jan 23, 2027', 'SLC In-Person Event Draw Poster'],
+        summary: 'Solo Middle School event where competitors create a 22" x 28" poster on a secret health/HOSA topic under timed conditions.',
+        studyGuide: {
+          overview: [
+            'California Qualifier & SLC Format: CE Qualifier ZOOM + Digital Upload on Jan 23, 2027; SLC In-Person Event Draw Poster.',
+            'ILC Standard Format & Timing: Solo competitor; 3 hours (180 minutes) on a 22" x 28" white poster board.'
+          ],
+          keyConcepts: [
+            'Message, Hierarchy & Pacing: Identify a single clear core message from the secret prompt, sketch light pencil layout guides first, use high-contrast colors and clear headlines, and verify spelling and back-of-board identification before time expires.'
+          ],
+          studyTips: [
+            'Plan your layout in the first 25 minutes so you do not run out of space for key facts.'
+          ]
+        }
+      },
+      {
+        id: 'foundations-of-healthy-living',
+        categoryId: 'leadership',
+        categoryName: 'Leadership Events',
+        title: 'Foundations of Healthy Living',
+        requiresDigitalUpload: true,
+        formats: ['*CE State Qualifier Online Test 35Q 60 min', '*RD 1 (SLC) 35Q Test 60 min In-Person', '*Top Scorers Advance to RD 2 SLC Presentation'],
+        summary: 'Middle School solo event built around NASM Healthy Living units (nutrition labels, youth sports/specialization, mental health nutrition, lifespan wellness, and insulin resistance) plus a 5-minute presentation.',
+        studyGuide: {
+          overview: [
+            'Division & Format: Middle School solo event (1 competitor). Round 1 = 35Q / 60 min. Round 2 = Top scorers give a 5-minute max presentation without props.'
+          ],
+          domains: [
+            { name: 'Nutrition Labels, Activity, Mental Health & Insulin Sensitivity', detail: 'Check serving size and servings per container first on food labels; avoid premature single-sport specialization to lower overuse injury and burnout risk; support mental well-being with steady energy, hydration, sleep, and balanced nutrients; and improve insulin sensitivity through regular physical activity, balanced nutrition, and healthy weight management.' }
+          ],
+          studyTips: [
+            'Always compare nutrition facts per equal serving size rather than relying on front-package claims.'
+          ]
+        }
+      },
+      {
+        id: 'prepared-speaking',
+        categoryId: 'leadership',
+        categoryName: 'Leadership Events',
+        title: 'Prepared Speaking**',
+        requiresDigitalUpload: true,
+        formats: ['CA Modified Event for *CE State Qualifier Digital Upload', '*NO Digital UPLOAD SLC', '*SLC Presentation Appt Time'],
+        summary: 'Solo leadership speech event on the 2026–2027 topic "Redefine the Standard" (5 min max).',
+        studyGuide: {
+          overview: [
+            'Division & Format: Solo Middle School competitor; 5 minutes maximum.'
+          ],
+          keyConcepts: [
+            'Topic & Delivery: Address "Redefine the Standard" with a strong opening hook, clear thesis, 2–3 well-supported points connected to health or leadership, a memorable close, steady eye contact, and minimal filler words.'
+          ],
+          studyTips: [
+            'Time full run-throughs to finish comfortably under 5 minutes.'
+          ]
+        }
+      },
+      {
+        id: 'speaking-skills',
+        categoryId: 'leadership',
+        categoryName: 'Leadership Events',
+        title: 'Speaking Skills**(IDEA)',
+        requiresDigitalUpload: true,
+        formats: ['CA Modified Event for *CE State Qualifier Digital Upload', '*NO Digital UPLOAD SLC', '*SLC Presentation Appt Time'],
+        summary: 'Solo leadership speech event for members classified under IDEA on the 2026–2027 topic "Redefine the Standard" (5 min max).',
+        studyGuide: {
+          overview: [
+            'Division & Format: Solo event for members classified under IDEA; 5 minutes maximum.'
+          ],
+          keyConcepts: [
+            'Topic & Delivery: Present a clear shift on "Redefine the Standard" using relatable examples, organized points, calm pacing, and clear vocal projection.'
+          ],
+          studyTips: [
+            'Use brief silent pauses rather than filler words when transitioning between points.'
+          ]
+        }
+      },
+      {
+        id: 'dynamic-decisions',
+        categoryId: 'teamwork',
+        categoryName: 'Teamwork Events',
+        title: 'Dynamic Decisions',
+        requiresDigitalUpload: true,
+        formats: ['*CE State Qualifier Online Test 35Q 60 min', '*RD 1 (SLC) 35Q Test 60 min In-Person', '*Top Scorers Advance to RD 2 SLC Presentation'],
+        summary: 'Middle School team event (2–6 competitors) combining a 35Q/60-min written test with a 5-min secret-topic problem-solving presentation.',
+        studyGuide: {
+          overview: [
+            'Team Size & Format: 2–6 competitors per team. Round 1 = 35Q / 60 min. Round 2 = Confidential problem + 5-min max presentation (all members speak).'
+          ],
+          domains: [
+            { name: 'Problem Solving, Decision Making & Team Execution', detail: 'Define root causes and constraints clearly, compare options against explicit criteria (feasibility, cost, risks, fairness), assign clear roles, and outline realistic action steps.' }
+          ],
+          studyTips: [
+            'State why your chosen option beat alternatives based on clear decision criteria.'
+          ]
+        }
+      },
+      {
+        id: 'exploring-medical-innovation',
+        categoryId: 'teamwork',
+        categoryName: 'Teamwork Events',
+        title: 'Exploring Medical Innovation**',
+        requiresDigitalUpload: true,
+        formats: ['*CE State Qualifier Digital Upload', '*NO Digital UPLOAD SLC', '*SLC Presentation Appt Time'],
+        summary: 'Middle School team event (2–4 competitors) researching an existing medical innovation with a physical exhibit, digital outline, and 5-min presentation.',
+        studyGuide: {
+          overview: [
+            'Team Size & Rules: 2–4 competitors per team; researches an existing medical innovation; max footprint 48" W x 24" D; battery power only; no hazardous materials.'
+          ],
+          keyConcepts: [
+            'Research & Presentation: Cover background/history, rationale for selection, benefits and limitations, cost/training requirements, and career impact within 5 minutes.'
+          ],
+          studyTips: [
+            'Balance clinical benefits with real-world cost, access, and training limitations.'
+          ]
+        }
+      },
+      {
+        id: 'foundations-of-hosa-bowl',
+        categoryId: 'teamwork',
+        categoryName: 'Teamwork Events',
+        title: 'Foundations of HOSA Bowl',
+        requiresDigitalUpload: true,
+        formats: ['*CE State Qualifier Online Test 35Q 60 min', '*RD 1 (SLC) 35Q Test 60 min In-Person', '*Top Scorers Advance to RD 2 SLC Presentation'],
+        summary: 'Middle School team quiz-bowl event (4 competitors per team) testing health science and HOSA knowledge via written test and buzzer rounds.',
+        studyGuide: {
+          overview: [
+            'Team Size & Match Rules: 4 competitors per team; 6-minute buzzer rounds; only the competitor who buzzes in and is recognized may answer.'
+          ],
+          domains: [
+            { name: 'Health Science & HOSA Organization', detail: 'Covers foundational health/anatomy/wellness topics alongside HOSA history, structure, emblems, motto/creed, and competitive event rules.' }
+          ],
+          studyTips: [
+            'Buzz only when confident you have the answer within the allotted time.'
+          ]
+        }
+      },
+      {
+        id: 'health-career-display',
+        categoryId: 'teamwork',
+        categoryName: 'Teamwork Events',
+        title: 'Health Career Display**',
+        requiresDigitalUpload: true,
+        formats: ['*CE State Qualifier Digital Upload', '*NO Digital UPLOAD SLC', '*SLC Presentation Appt Time'],
+        summary: 'Team event (2 competitors per team) researching a health profession with a digital outline, physical display, and 5-min presentation.',
+        studyGuide: {
+          overview: [
+            'Team Size & Rules: 2 competitors per team; digital outline up to 16 slides (excluding references); max display footprint 48" W x 24" D x 36" H; no electricity or batteries.'
+          ],
+          keyConcepts: [
+            'Career Overview & Display: Present education, duties, outlook, and personal takeaways clearly with both teammates participating.'
+          ],
+          studyTips: [
+            'Double-check that zero batteries or electrical cords are attached to the display.'
+          ]
+        }
+      },
+      {
+        id: 'health-education',
+        categoryId: 'teamwork',
+        categoryName: 'Teamwork Events',
+        title: 'Health Education**',
+        requiresDigitalUpload: true,
+        formats: ['*CE State Qualifier Digital Upload', '*NO Digital UPLOAD SLC', '*SLC Presentation Appt Time'],
+        summary: 'Team event (2–6 competitors) planning and teaching a health lesson to a real audience, evaluating learning, submitting a portfolio, and presenting in 5 minutes.',
+        studyGuide: {
+          overview: [
+            'Team Size & Rules: 2–6 competitors per team; portfolio up to 20 pages (excluding references); 5-minute presentation.'
+          ],
+          keyConcepts: [
+            'Lesson Design & Evaluation: Define measurable objectives, deliver the lesson to a target group, collect learner evaluation data, and summarize outcomes.'
+          ],
+          studyTips: [
+            'Align your evaluation directly with your stated learning objectives.'
+          ]
+        }
+      }
+    ];
+
+    // =========================================================================
+    // 2. RIGOROUS, HIGH-DIFFICULTY CEQ MIDDLE SCHOOL QUESTION ENGINE (ALL 16 EVENTS)
+    // =========================================================================
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function normalizeKey(str) {
+      return String(str || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+    }
+
+    function buildMedicalMathRigorousBank() {
+      const bank = [];
+      const addQ = (topic, prompt, correct, wrongList, explanation) => {
+        bank.push({ topic, prompt, answer: String(correct), distractors: wrongList.map(String), explanation });
+      };
+
+      addQ(
+        'Weight-Based Dosing',
+        'A pediatric patient weighing 44 lb is prescribed a medication at 5 mg/kg per dose. The available liquid contains 100 mg per 5 mL. How many milliliters should be administered for one dose?',
+        '5 mL',
+        ['10 mL', '2.5 mL', '11 mL'],
+        'Convert 44 lb to kg: 44 ÷ 2.2 = 20 kg. Dose = 20 kg × 5 mg/kg = 100 mg. Since 100 mg = 5 mL, give 5 mL.'
+      );
+      addQ(
+        'Multi-Step Dosage',
+        'A provider orders 0.6 g of an oral medication. You have scored tablets labeled 200 mg each. How many tablets should you prepare?',
+        '3 tablets',
+        ['0.3 tablets', '30 tablets', '1.5 tablets'],
+        'Convert 0.6 g to mg: 0.6 × 1,000 = 600 mg. Divide by 200 mg/tablet = 3 tablets.'
+      );
+      addQ(
+        'Microgram Conversion',
+        'An order specifies 0.15 mg of a medication. The stock vial is labeled 75 mcg per 1 mL. What volume in milliliters is required?',
+        '2 mL',
+        ['0.5 mL', '20 mL', '0.2 mL'],
+        'Convert 0.15 mg to mcg: 0.15 × 1,000 = 150 mcg. 150 mcg ÷ (75 mcg/mL) = 2 mL.'
+      );
+      addQ(
+        'Temperature Conversion',
+        'A patient’s body temperature rises from 98.6°F to 103.1°F. What is this exact temperature increase measured in degrees Celsius?',
+        '2.5°C',
+        ['4.5°C', '1.4°C', '8.1°C'],
+        'Fahrenheit increase = 103.1°F - 98.6°F = 4.5°F. Multiply by 5/9: 4.5 × 5/9 = 2.5°C.'
+      );
+      addQ(
+        'Celsius to Fahrenheit',
+        'A refrigerated specimen must stay between 2°C and 8°C. What is the maximum allowable storage temperature in degrees Fahrenheit?',
+        '46.4°F',
+        ['35.6°F', '42.8°F', '54.4°F'],
+        '°F = (8 × 9/5) + 32 = 14.4 + 32 = 46.4°F.'
+      );
+      addQ(
+        'Fluid Intake Accounting',
+        'Over an 8-hour clinic observation, a patient consumes 1.5 cups of broth, 6 oz of juice, and 2 tablespoons of gelatin dessert (1 cup = 8 oz ≈ 240 mL; 1 oz ≈ 30 mL; 1 tbsp ≈ 15 mL). What is the total fluid intake in milliliters?',
+        '570 mL',
+        ['420 mL', '390 mL', '630 mL'],
+        '1.5 cups = 12 oz (360 mL) + 6 oz (180 mL) + 2 tbsp (30 mL) = 570 mL.'
+      );
+      addQ(
+        'Macrodrop Infusion Rate',
+        'A patient is to receive 450 mL of normal saline over 3 hours using tubing calibrated at 15 drops (gtts)/mL. What is the drip rate in drops per minute?',
+        '37.5 gtts/min',
+        ['25 gtts/min', '112.5 gtts/min', '15 gtts/min'],
+        'Total minutes = 3 × 60 = 180 min. Rate = (450 mL × 15 gtts/mL) ÷ 180 min = 6,750 ÷ 180 = 37.5 gtts/min.'
+      );
+      addQ(
+        'Concentration & Strength',
+        'You dissolve 30 g of powdered electrolyte into enough water to make a final total volume of 600 mL. What is the concentration in mg/mL?',
+        '50 mg/mL',
+        ['0.05 mg/mL', '20 mg/mL', '500 mg/mL'],
+        '30 g = 30,000 mg. 30,000 mg ÷ 600 mL = 50 mg/mL.'
+      );
+      addQ(
+        'Metric Length & Area',
+        'A sterile dressing pad measures 7.62 cm by 10.16 cm. What are its dimensions in inches (1 in = 2.54 cm)?',
+        '3 in × 4 in',
+        ['2 in × 3 in', '4 in × 5 in', '19.35 in × 25.81 in'],
+        '7.62 ÷ 2.54 = 3 inches; 10.16 ÷ 2.54 = 4 inches.'
+      );
+      addQ(
+        'Safe Decimal Formatting',
+        'A handwritten order reads ".8 mg" and another reads "12.0 mL". Which pair shows the corrected, error-safe clinical representations?',
+        '0.8 mg and 12 mL',
+        ['0.8 mg and 12.0 mL', '.80 mg and 12 mL', '0.80 mg and 12.0 mL'],
+        'Leading zeros are required before decimal values under 1 (0.8 mg), while trailing zeros on whole numbers must be omitted (12 mL).'
+      );
+      addQ(
+        'Weight Conversion Trap',
+        'A patient weighs 66 lb. How much does this patient weigh in kilograms (1 kg ≈ 2.2 lb)?',
+        '30 kg',
+        ['145.2 kg', '13.2 kg', '66 kg'],
+        '66 lb ÷ 2.2 lb/kg = 30 kg. Multiplying instead of dividing (66 × 2.2 = 145.2) is a classic conversion error.'
+      );
+      addQ(
+        'Cubic Centimeter Equivalence',
+        'A syringe contains 2.5 cm³ (cc) of sterile saline. How many milliliters and how many teaspoons is that equivalent to (1 mL = 1 cm³; 1 tsp ≈ 5 mL)?',
+        '2.5 mL, which is 0.5 tsp',
+        ['25 mL, which is 5 tsp', '0.25 mL, which is 0.05 tsp', '2.5 mL, which is 2.5 tsp'],
+        '2.5 cm³ equals 2.5 mL; since 1 tsp ≈ 5 mL, 2.5 mL equals half a teaspoon (0.5 tsp).'
+      );
+      addQ(
+        'Ratio & Proportion',
+        'If 4 tablets contain 600 mg of active ingredient, how many milligrams are in 3 tablets?',
+        '450 mg',
+        ['800 mg', '200 mg', '150 mg'],
+        'Each tablet contains 600 ÷ 4 = 150 mg. Three tablets contain 3 × 150 = 450 mg.'
+      );
+      addQ(
+        'Daily Total Dose',
+        'A patient takes 15 mL of a liquid medication twice daily for 5 days. How many total milliliters are consumed over the entire 5-day course?',
+        '150 mL',
+        ['75 mL', '30 mL', '300 mL'],
+        'Daily volume = 15 mL × 2 = 30 mL/day. Over 5 days: 30 mL/day × 5 days = 150 mL.'
+      );
+      addQ(
+        'Percentage Solution',
+        'A 5% solution contains 5 g of solute per 100 mL of solution. How many grams of solute are in 250 mL of a 5% solution?',
+        '12.5 g',
+        ['5 g', '25 g', '1.25 g'],
+        '5 g / 100 mL × 250 mL = 12.5 g.'
+      );
+      addQ(
+        'Kilogram to Gram & Milligram',
+        'A bulk supply container holds 0.025 kg of compound powder. How many milligrams is 0.025 kg?',
+        '25,000 mg',
+        ['250 mg', '2,500 mg', '250,000 mg'],
+        '0.025 kg = 25 g = 25,000 mg (multiply by 1,000 to go kg → g, then by 1,000 again to go g → mg).'
+      );
+      addQ(
+        'Clinical Hypothermia Conversion',
+        'A hiker’s core temperature drops to 35°C. What is this temperature in degrees Fahrenheit?',
+        '95°F',
+        ['98.6°F', '91.4°F', '100.4°F'],
+        '°F = (35 × 9/5) + 32 = 63 + 32 = 95°F.'
+      );
+      addQ(
+        'Ounces to Milliliters',
+        'A patient’s drainage container collects 4 oz of fluid. Using standard clinical household equivalents (1 oz ≈ 30 mL), approximately how many milliliters is this?',
+        '120 mL',
+        ['13.3 mL', '240 mL', '60 mL'],
+        '4 oz × 30 mL/oz = 120 mL.'
+      );
+
+      const extraCases = [
+        ['Dosage Calculation', 'An order calls for 500 mg PO. Tablets on hand are 250 mg each. How many tablets should be given?', '2 tablets', ['0.5 tablets', '4 tablets', '1.5 tablets'], '500 ÷ 250 = 2 tablets.'],
+        ['Dosage Calculation', 'A provider orders 75 mg PO. Available suspension is 50 mg/5 mL. How many milliliters are required?', '7.5 mL', ['5 mL', '15 mL', '3.3 mL'], '75 ÷ 50 × 5 mL = 7.5 mL.'],
+        ['Dosage Calculation', 'An order reads 0.4 g PO. Available tablets are 100 mg. How many tablets are needed?', '4 tablets', ['0.4 tablets', '40 tablets', '2.5 tablets'], '0.4 g = 400 mg; 400 ÷ 100 = 4 tablets.'],
+        ['Dosage Calculation', 'A patient is ordered 600 mcg PO. Available tablets are 0.3 mg each. How many tablets should be administered?', '2 tablets', ['0.5 tablets', '20 tablets', '3 tablets'], '600 mcg = 0.6 mg; 0.6 ÷ 0.3 = 2 tablets.'],
+        ['Weight Conversion', 'Convert 110 lb to kilograms (1 kg ≈ 2.2 lb).', '50 kg', ['242 kg', '22 kg', '55 kg'], '110 ÷ 2.2 = 50 kg.'],
+        ['Weight Conversion', 'Convert 88 lb to kilograms (1 kg ≈ 2.2 lb).', '40 kg', ['193.6 kg', '17.6 kg', '44 kg'], '88 ÷ 2.2 = 40 kg.'],
+        ['Weight Conversion', 'Convert 15 kg to pounds (1 kg ≈ 2.2 lb).', '33 lb', ['6.8 lb', '150 lb', '30 lb'], '15 × 2.2 = 33 lb.'],
+        ['Temperature Conversion', 'Convert 100.4°F to degrees Celsius.', '38°C', ['37°C', '39°C', '36.5°C'], '(100.4 - 32) × 5/9 = 68.4 × 5/9 = 38°C.'],
+        ['Temperature Conversion', 'Convert 104°F to degrees Celsius.', '40°C', ['38°C', '41°C', '39.5°C'], '(104 - 32) × 5/9 = 72 × 5/9 = 40°C.'],
+        ['Temperature Conversion', 'Convert 38.5°C to degrees Fahrenheit.', '101.3°F', ['99.5°F', '100.4°F', '102.2°F'], '(38.5 × 9/5) + 32 = 69.3 + 32 = 101.3°F.'],
+        ['Metric Volume', 'Convert 2.25 L to milliliters.', '2,250 mL', ['225 mL', '22,500 mL', '0.225 mL'], '2.25 × 1,000 = 2,250 mL.'],
+        ['Metric Volume', 'Convert 750 mL to liters.', '0.75 L', ['7.5 L', '75 L', '0.075 L'], '750 ÷ 1,000 = 0.75 L.'],
+        ['Metric Mass', 'Convert 1.2 g to milligrams.', '1,200 mg', ['120 mg', '12,000 mg', '0.12 mg'], '1.2 × 1,000 = 1,200 mg.'],
+        ['Metric Mass', 'Convert 450 mcg to milligrams.', '0.45 mg', ['4.5 mg', '45 mg', '0.045 mg'], '450 ÷ 1,000 = 0.45 mg.'],
+        ['Household Measure', 'How many milliliters are in 3 tablespoons (1 tbsp ≈ 15 mL)?', '45 mL', ['15 mL', '30 mL', '90 mL'], '3 × 15 mL = 45 mL.'],
+        ['Household Measure', 'How many milliliters are in 1.5 teaspoons (1 tsp ≈ 5 mL)?', '7.5 mL', ['5 mL', '15 mL', '2.5 mL'], '1.5 × 5 mL = 7.5 mL.'],
+        ['Household Measure', 'How many milliliters are in 0.5 cup (1 cup ≈ 240 mL)?', '120 mL', ['240 mL', '60 mL', '30 mL'], '0.5 × 240 mL = 120 mL.'],
+        ['Length Conversion', 'Convert 5 inches to centimeters (1 in = 2.54 cm).', '12.7 cm', ['1.97 cm', '50 cm', '10.16 cm'], '5 × 2.54 = 12.7 cm.'],
+        ['Length Conversion', 'Convert 12.7 cm to inches (1 in = 2.54 cm).', '5 in', ['32.26 in', '2.54 in', '10 in'], '12.7 ÷ 2.54 = 5 in.'],
+        ['Weight Measure', 'A baby weighs 6 lb 8 oz. How many total ounces is that (1 lb = 16 oz)?', '104 oz', ['96 oz', '80 oz', '112 oz'], '(6 × 16) + 8 = 96 + 8 = 104 oz.'],
+        ['Weight Measure', 'Convert 40 oz to pounds and ounces (1 lb = 16 oz).', '2 lb 8 oz', ['2 lb 4 oz', '4 lb', '1 lb 8 oz'], '40 ÷ 16 = 2 lb with 8 oz remaining.'],
+        ['Drop Factor', 'How many drops (gtts) equal 4 mL if the drop factor is 15 gtts/mL?', '60 gtts', ['15 gtts', '45 gtts', '120 gtts'], '4 mL × 15 gtts/mL = 60 gtts.'],
+        ['Dosage Calculation', 'Order: 400 mg PO. Supply: 200 mg/5 mL. How many milliliters?', '10 mL', ['5 mL', '2.5 mL', '20 mL'], '400 ÷ 200 × 5 mL = 10 mL.'],
+        ['Dosage Calculation', 'Order: 60 mg PO. Supply: 30 mg/2 mL. How many milliliters?', '4 mL', ['2 mL', '6 mL', '1 mL'], '60 ÷ 30 × 2 mL = 4 mL.'],
+        ['Dosage Calculation', 'Order: 1.5 g PO. Supply: 500 mg tablets. How many tablets?', '3 tablets', ['1.5 tablets', '6 tablets', '0.3 tablets'], '1.5 g = 1,500 mg; 1,500 ÷ 500 = 3 tablets.'],
+        ['Dosage Calculation', 'Order: 0.125 mg PO. Supply: 0.25 mg tablets. How many tablets?', '0.5 tablet', ['2 tablets', '1.5 tablets', '5 tablets'], '0.125 ÷ 0.25 = 0.5 tablet.'],
+        ['Weight-Based Dosing', 'A child weighs 22 lb. The dose is 10 mg/kg. How many milligrams is one dose?', '100 mg', ['220 mg', '44 mg', '10 mg'], '22 ÷ 2.2 = 10 kg; 10 × 10 mg = 100 mg.'],
+        ['Weight-Based Dosing', 'A patient weighs 132 lb. The dose is 2 mg/kg. How many milligrams is one dose?', '120 mg', ['264 mg', '60 mg', '240 mg'], '132 ÷ 2.2 = 60 kg; 60 × 2 mg = 120 mg.'],
+        ['Intake/Output', 'A patient drinks 180 mL of water and 120 mL of tea, and voids 250 mL of urine. What is the net fluid balance?', '+50 mL', ['-50 mL', '+300 mL', '+550 mL'], 'Total intake = 300 mL; output = 250 mL; net = +50 mL.'],
+        ['Ratio & Proportion', 'If 5 mL contains 20 mg, how many milligrams are in 12.5 mL?', '50 mg', ['25 mg', '40 mg', '62.5 mg'], '4 mg/mL × 12.5 mL = 50 mg.'],
+        ['Metric Mass', 'How many micrograms are in 0.05 mg?', '50 mcg', ['5 mcg', '500 mcg', '0.005 mcg'], '0.05 × 1,000 = 50 mcg.'],
+        ['Metric Volume', 'How many liters are in 3,400 mL?', '3.4 L', ['34 L', '0.34 L', '340 L'], '3,400 ÷ 1,000 = 3.4 L.']
+      ];
+      extraCases.forEach(([t, p, c, w, e]) => addQ(t, p, c, w, e));
+      return bank;
+    }
+
+    const RIGOROUS_EVENT_BANKS = {
+      'foundation-of-medical-math': buildMedicalMathRigorousBank(),
+
+      'life-threatening-situations': [
+        {
+          topic: 'Hemorrhage & Tourniquet',
+          prompt: 'A student suffers severe arterial spurting from a deep laceration on the lower forearm. Firm direct pressure with sterile gauze soaks through and fails to stop the bleeding. Where should a windlass tourniquet be applied?',
+          answer: 'On the upper arm proximal to the injury, avoiding the elbow joint',
+          distractors: [
+            'Directly over the elbow joint to compress both forearm arteries',
+            'On the wrist distal to the wound to slow venous return',
+            'Loosely around the chest wall to stabilize the shoulder'
+          ],
+          explanation: 'A limb tourniquet is placed proximal (closer to the heart/trunk) to the bleeding site and should not be placed directly over a joint.'
+        },
+        {
+          topic: 'Tourniquet Tightening & Reassessment',
+          prompt: 'After placing a tourniquet above a severe leg bleed and turning the windlass once, bright red bleeding continues at a slower trickle. What is the correct next action?',
+          answer: 'Tighten the tourniquet further until the bleeding stops, secure the windlass, and note the time',
+          distractors: [
+            'Release the tourniquet for 60 seconds so tissue receives oxygen',
+            'Remove the tourniquet and switch to a cold compress alone',
+            'Elevate the leg above the heart and stop tightening'
+          ],
+          explanation: 'An effective tourniquet must be tightened until bleeding stops; loosening it risks severe blood loss.'
+        },
+        {
+          topic: 'Scene Safety & Bloodborne Risk',
+          prompt: 'You approach an injured classmate who is bleeding heavily near a fallen live electrical wire and broken glass. What must happen before you attempt bleeding control?',
+          answer: 'Assess scene hazards first and only approach if the environment is safe or can be made safe without personal danger',
+          distractors: [
+            'Rush in immediately and pull the classmate over the wire to save time',
+            'Begin chest compressions before checking for electrical hazards',
+            'Pour water over the wire and wound simultaneously'
+          ],
+          explanation: 'Rescuer safety is always first; an injured rescuer cannot help the victim or summon effective aid.'
+        },
+        {
+          topic: '911 Dispatch Communication',
+          prompt: 'During a 911 call for a choking or severely bleeding person in a large park, why should you state your exact location immediately at the start of the call?',
+          answer: 'So emergency units can be dispatched immediately even if the call drops or becomes chaotic',
+          distractors: [
+            'Because dispatchers hang up if you mention medical symptoms first',
+            'To avoid having to answer questions about breathing or consciousness',
+            'So bystanders know not to call from another phone'
+          ],
+          explanation: 'Providing exact location first guarantees responders have a target destination right away.'
+        },
+        {
+          topic: 'Suspected Spinal Trauma',
+          prompt: 'A cyclist is found lying on the pavement after a high-speed crash, awake and complaining of neck pain and tingling in the fingers. How should you manage their position?',
+          answer: 'Keep the head, neck, and spine still in the position found unless immediate danger (like fire or traffic) forces movement',
+          distractors: [
+            'Sit the cyclist upright and gently test neck rotation to check range of motion',
+            'Roll the cyclist onto their stomach to inspect the back of the helmet',
+            'Help them stand up and walk to a nearby bench'
+          ],
+          explanation: 'Suspected cervical or spinal injury requires minimizing movement of the head and spine to prevent further cord damage.'
+        },
+        {
+          topic: 'Recovery Position Contraindication',
+          prompt: 'An unconscious victim is breathing normally, has no visible severe bleeding, and was found at the bottom of a flight of stairs with suspected head/neck trauma. What is the safest positioning decision?',
+          answer: 'Maintain airway and spinal stability while avoiding unnecessary twisting or bending of the neck and spine, unless fluid/vomitus threatens the airway',
+          distractors: [
+            'Flex the neck forward onto the chest to open the airway',
+            'Bounce the shoulders to wake the victim before calling 911',
+            'Place pillows tightly under only the head while leaving the torso twisted'
+          ],
+          explanation: 'Spinal precautions are critical when head/neck trauma is suspected, while keeping the airway clear and monitoring breathing.'
+        },
+        {
+          topic: 'Violent Situation — Run, Hide, Fight',
+          prompt: 'During an active violent threat inside a school building, you are in a classroom near an unobstructed exit leading away from the danger zone. Which action best applies Run, Hide, Fight?',
+          answer: 'Evacuate immediately along the safe route away from the threat and call 911 once in a safe location',
+          distractors: [
+            'Barricade the door first and stay put even when a safe exit is wide open',
+            'Step into the hallway to record video of the threat',
+            'Open the classroom door to ask passersby what is happening'
+          ],
+          explanation: 'When a safe escape path exists away from danger, running/evacuating is the top priority.'
+        },
+        {
+          topic: 'Violent Situation — Hiding Safely',
+          prompt: 'Evacuation is blocked because the threat is in the hallway outside your room. Which hiding practice best reduces detection and risk?',
+          answer: 'Lock/barricade the door, turn off lights, silence phones (including vibrate), and stay out of sight behind solid cover',
+          distractors: [
+            'Stand directly in front of a glass door window to watch the hallway',
+            'Leave phones on loud ring so family members can call for updates',
+            'Hide behind thin curtains in full view of doorway glass'
+          ],
+          explanation: 'Effective hiding conceals presence, eliminates noise/light cues, and uses solid barriers rather than thin cover.'
+        },
+        {
+          topic: 'Earthquake Response',
+          prompt: 'Strong ground shaking begins while you are inside a classroom away from glass skylights. What is the recommended immediate protective action?',
+          answer: 'Drop to hands and knees, cover head and neck under sturdy furniture (or against an interior wall away from hazards), and hold on until shaking stops',
+          distractors: [
+            'Run outside immediately while the ground is actively shaking',
+            'Stand in a doorway near heavy overhead fixtures',
+            'Lie flat in the center of a glass-walled corridor'
+          ],
+          explanation: 'Drop, Cover, and Hold On protects against falling objects and being knocked down during shaking; do not run outside during active shaking.'
+        },
+        {
+          topic: 'Wound Packing vs. Surface Pressure',
+          prompt: 'A deep bleeding wound is located in a junctional area (such as the groin or shoulder crease) where a standard limb tourniquet cannot be placed. What bleeding-control technique is used?',
+          answer: 'Firmly pack sterile or hemostatic gauze deep into the wound source and apply strong, continuous direct pressure',
+          distractors: [
+            'Lightly lay a single 2×2 gauze pad on the surface without pressing',
+            'Tie a tourniquet around the neck or waist',
+            'Apply baking soda and leave the wound open'
+          ],
+          explanation: 'Deep wounds in areas not suited for a tourniquet require firm wound packing directly onto the bleeding source plus sustained pressure.'
+        },
+        {
+          topic: 'Shock Recognition',
+          prompt: 'After controlling bleeding from a deep leg injury, a victim becomes pale, cool, and clammy, breathes rapidly, and appears anxious or confused. What condition do these signs strongly suggest?',
+          answer: 'Shock (hypoperfusion)',
+          distractors: [
+            'Normal post-exercise recovery',
+            'Mild seasonal allergies',
+            'Localized frostnip of the earlobes'
+          ],
+          explanation: 'Pale, cool, clammy skin, rapid breathing, and altered mental status/restlessness are classic warning signs of shock.'
+        },
+        {
+          topic: 'Comforting & Monitoring a Victim',
+          prompt: 'While waiting for EMS to arrive with a conscious, bleeding victim whose hemorrhage is controlled, what helps prevent worsening shock and panic?',
+          answer: 'Keep the victim calm, reassured, and warm (covering with a blanket), and monitor breathing and responsiveness continuously',
+          distractors: [
+            'Give large amounts of food or sugary soda to boost energy',
+            'Leave the victim alone to go find a friend',
+            'Remove all coverings even in a cool room'
+          ],
+          explanation: 'Reassurance, warmth retention, and continuous monitoring support a victim experiencing trauma and potential shock.'
+        }
+      ],
+
+      'foundations-of-medical-terminology': [
+        {
+          topic: 'Word-Building Rules',
+          prompt: 'When combining the root/combining form "gastr/o" (stomach) with the suffix "-itis" (inflammation), what happens to the combining vowel "o" and what is the resulting term?',
+          answer: 'Drop the combining vowel "o" before a vowel suffix to form "gastritis"',
+          distractors: [
+            'Keep the combining vowel "o" to form "gastroitis"',
+            'Double the "t" to form "gastrittis"',
+            'Drop the "r" to form "gastitis"'
+          ],
+          explanation: 'A combining vowel is usually dropped when the suffix begins with a vowel (-itis starts with "i").'
+        },
+        {
+          topic: 'Word-Building Rules',
+          prompt: 'When combining "hepat/o" (liver) with "-megaly" (enlargement), why is the combining vowel "o" retained?',
+          answer: 'Because "-megaly" begins with a consonant ("m")',
+          distractors: [
+            'Because "-megaly" begins with a vowel',
+            'Because liver terms never drop vowels',
+            'Because "-megaly" means surgical removal'
+          ],
+          explanation: 'The combining vowel is kept before a suffix that starts with a consonant (hepatomegaly).'
+        },
+        {
+          topic: 'Look-Alike Terms',
+          prompt: 'A patient chart notes "dysphagia" after a stroke, whereas another note mentions "dysphasia." Which statement accurately distinguishes the two?',
+          answer: 'Dysphagia is difficulty/pain with swallowing; dysphasia is difficulty/impairment with speech or language',
+          distractors: [
+            'Dysphagia is difficulty speaking; dysphasia is difficulty swallowing',
+            'Both mean high blood pressure',
+            'Dysphagia refers to double vision; dysphasia refers to hearing loss'
+          ],
+          explanation: '-phagia relates to eating/swallowing; -phasia relates to speech/language.'
+        },
+        {
+          topic: 'Anatomical Look-Alikes',
+          prompt: 'Which pair correctly contrasts the "ureter" and the "urethra"?',
+          answer: 'Ureters carry urine from each kidney to the urinary bladder; the urethra carries urine from the bladder out of the body',
+          distractors: [
+            'The urethra connects the kidney to the bladder; ureters carry urine outside the body',
+            'Ureters carry bile from the gallbladder; the urethra carries air to the lungs',
+            'Both are tubes connecting the heart to the aorta'
+          ],
+          explanation: 'Kidney → ureter → bladder → urethra → outside.'
+        },
+        {
+          topic: 'Latin/Greek Plurals',
+          prompt: 'What is the correct plural form of the medical term "diagnosis"?',
+          answer: 'diagnoses',
+          distractors: ['diagnosis', 'diagnosae', 'diagnosises'],
+          explanation: 'Singular nouns ending in "-is" commonly change to "-es" in the plural (diagnosis → diagnoses).'
+        },
+        {
+          topic: 'Latin/Greek Plurals',
+          prompt: 'What is the correct plural form of "vertebra"?',
+          answer: 'vertebrae',
+          distractors: ['vertebras', 'vertebraes', 'vertebri'],
+          explanation: 'Singular nouns ending in "-a" often form the plural by adding "-e" (vertebra → vertebrae).'
+        },
+        {
+          topic: 'Latin/Greek Plurals',
+          prompt: 'What is the correct plural form of "bacterium"?',
+          answer: 'bacteria',
+          distractors: ['bacteriums', 'bacteriae', 'bacteri'],
+          explanation: 'Singular nouns ending in "-um" typically change to "-a" in the plural (bacterium → bacteria).'
+        },
+        {
+          topic: 'Anatomical Planes',
+          prompt: 'Which anatomical plane divides the body into left and right portions?',
+          answer: 'Sagittal (or midsagittal when equal left and right halves)',
+          distractors: [
+            'Frontal (coronal) plane',
+            'Transverse (horizontal) plane',
+            'Plantar plane'
+          ],
+          explanation: 'Sagittal divides left/right; frontal/coronal divides anterior/posterior; transverse divides superior/inferior.'
+        },
+        {
+          topic: 'Suffix Precision',
+          prompt: 'What is the difference between "-otomy" and "-ostomy"?',
+          answer: '"-otomy" means cutting/incising into; "-ostomy" means creating a new surgical opening',
+          distractors: [
+            '"-otomy" means surgical removal; "-ostomy" means crushing a stone',
+            '"-otomy" means visual scope exam; "-ostomy" means hardening',
+            'They have identical meanings in surgery'
+          ],
+          explanation: 'Tracheotomy = incision into the trachea; tracheostomy = opening created into the trachea.'
+        },
+        {
+          topic: 'Blood Cell Suffixes',
+          prompt: 'A lab report shows "thrombocytopenia." What does this term indicate?',
+          answer: 'An abnormally low number of platelets (thrombocytes) in the blood',
+          distractors: [
+            'An abnormally high number of red blood cells',
+            'Excessive clotting factor production in the liver',
+            'Inflammation of a heart valve'
+          ],
+          explanation: 'Thromb/o = clot/platelet, cyt/o = cell, -penia = deficiency/low count.'
+        },
+        {
+          topic: 'Prefix & Root Decoding',
+          prompt: 'Break down and define "pericarditis":',
+          answer: 'Inflammation of the membranous sac (pericardium) surrounding the heart',
+          distractors: [
+            'Surgical removal of the heart muscle',
+            'Slow heart rate below 60 beats per minute',
+            'Narrowing of the windpipe'
+          ],
+          explanation: 'Peri- = around, cardi = heart, -itis = inflammation.'
+        },
+        {
+          topic: 'Prefix & Root Decoding',
+          prompt: 'What does "subcutaneous" mean?',
+          answer: 'Located or administered beneath the layers of the skin',
+          distractors: [
+            'Located above the skull',
+            'Inside a joint capsule',
+            'Within the stomach lining'
+          ],
+          explanation: 'Sub- = under/beneath, cutane/o = skin, -ous = pertaining to.'
+        }
+      ],
+
+      'health-career-exploration': [
+        {
+          topic: 'Pathway Classification',
+          prompt: 'A Diagnostic Medical Sonographer uses high-frequency sound waves to produce images of internal organs for a physician to interpret. Which healthcare pathway does this role belong to?',
+          answer: 'Diagnostic Services',
+          distractors: ['Support Services', 'Health Informatics', 'Biotechnology Research & Development'],
+          explanation: 'Imaging and laboratory testing used to identify or measure conditions fall under Diagnostic Services.'
+        },
+        {
+          topic: 'Pathway Classification',
+          prompt: 'A Central Service / Sterile Processing Technician decontaminates, inspects, packages, and sterilizes surgical instruments so operating rooms stay safe. Which pathway is this?',
+          answer: 'Support Services',
+          distractors: ['Diagnostic Services', 'Therapeutic Services', 'Health Informatics'],
+          explanation: 'Sterile processing, equipment maintenance, and facility/supply operations belong to Support Services.'
+        },
+        {
+          topic: 'Pathway Classification',
+          prompt: 'A Medical Coder reviews clinical documentation and assigns standardized codes for diagnoses and procedures. Which pathway is this?',
+          answer: 'Health Informatics & Health Information',
+          distractors: ['Support Services', 'Therapeutic Services', 'Diagnostic Services'],
+          explanation: 'Managing, coding, storing, and analyzing health information belongs to Health Informatics.'
+        },
+        {
+          topic: 'Laws & Ethics vs. Safety',
+          prompt: 'A clinic worker notices a coworker leaving a patient’s chart open on a public monitor where visitors can read it. Which core domain is most directly implicated?',
+          answer: 'Healthcare Laws & Ethics (patient privacy and confidentiality)',
+          distractors: ['Biotechnology', 'Lifespan Development', 'Diagnostic Imaging'],
+          explanation: 'Protecting patient health information from unauthorized viewing is a core privacy/confidentiality principle.'
+        },
+        {
+          topic: 'Infection Control',
+          prompt: 'Which transmission precaution is specifically required for pathogens spread via small airborne particles that remain suspended in air (such as measles or tuberculosis)?',
+          answer: 'Airborne Precautions',
+          distractors: ['Contact Precautions only', 'Dietary Precautions only', 'No precautions needed beyond a name badge'],
+          explanation: 'Airborne transmission involves fine droplet nuclei/particles suspended in air, requiring airborne respiratory protection and room controls.'
+        },
+        {
+          topic: 'Scope & Roles',
+          prompt: 'Which healthcare professional evaluates movement and physical function to design rehabilitation exercise and mobility programs?',
+          answer: 'Physical Therapist (PT)',
+          distractors: ['Phlebotomist', 'Medical Coder', 'Biomedical Equipment Technician'],
+          explanation: 'Physical therapists assess and treat movement and physical function to restore mobility and reduce pain.'
+        }
+      ],
+
+      'foundations-of-medical-reading': [
+        {
+          topic: 'NOVA Food System',
+          prompt: 'In Chris Van Tulleken’s Ultra-Processed People, which food is the best example of a NOVA Group 4 ultra-processed food rather than a NOVA Group 3 processed food?',
+          answer: 'A packaged snack containing protein isolates, emulsifiers, stabilizers, and artificial flavorings',
+          distractors: [
+            'Fresh apples and raw carrots',
+            'Plain sea salt or olive oil',
+            'Simple canned kidney beans containing only beans, water, and salt'
+          ],
+          explanation: 'NOVA Group 4 ultra-processed foods use industrial formulations and additives (like emulsifiers and protein isolates) rarely or never used in home cooking.'
+        },
+        {
+          topic: 'Student Leadership Challenge',
+          prompt: 'In Kouzes and Posner’s The Student Leadership Challenge, a HOSA chapter president creates a welcoming buddy system so newer members can take ownership of service projects. Which of the Five Practices does this best illustrate?',
+          answer: 'Enable Others to Act',
+          distractors: ['Challenge the Process', 'Inspire a Shared Vision', 'Model the Way'],
+          explanation: 'Enabling others to act focuses on building trust, collaboration, and empowering teammates with capability and confidence.'
+        },
+        {
+          topic: 'Forensic Science',
+          prompt: 'In HP Newquist’s Scene of the Crime, why is documenting a scene with photos and sketches before collecting physical evidence essential?',
+          answer: 'It records exact positions and context before anything is moved or potentially contaminated',
+          distractors: [
+            'It eliminates the need to package items separately in the lab',
+            'It replaces fingerprint and trace analysis',
+            'It allows suspects to handle items first'
+          ],
+          explanation: 'Thorough documentation prior to collection preserves spatial context and supports chain of custody.'
+        },
+        {
+          topic: 'NOVA Group 2 vs. Group 1',
+          prompt: 'Under the NOVA classification, how do culinary ingredients like butter, sugar, and vegetable oil differ from NOVA Group 1 foods?',
+          answer: 'They are extracted/refined substances (NOVA Group 2) used in preparing and seasoning dishes rather than intact whole foods',
+          distractors: [
+            'They are classified as NOVA Group 4 ultra-processed ready meals',
+            'They contain zero calories',
+            'They are all synthetic medications'
+          ],
+          explanation: 'NOVA Group 2 consists of processed culinary ingredients derived from Group 1 foods or nature (oils, butter, sugar, salt).'
+        }
+      ],
+
+      'foundations-of-nutrition': [
+        {
+          topic: 'Energy Density Calculation',
+          prompt: 'A food label lists 12 g of carbohydrate, 5 g of protein, and 4 g of fat per serving. Approximately how many total kilocalories are in one serving?',
+          answer: '104 kcal',
+          distractors: ['84 kcal', '148 kcal', '21 kcal'],
+          explanation: '(12 × 4) + (5 × 4) + (4 × 9) = 48 + 20 + 36 = 104 kcal.'
+        },
+        {
+          topic: 'Fat-Soluble vs. Water-Soluble',
+          prompt: 'Which vitamin is fat-soluble and plays a key role in blood clotting factor synthesis?',
+          answer: 'Vitamin K',
+          distractors: ['Vitamin C', 'Vitamin B1 (thiamin)', 'Vitamin B12'],
+          explanation: 'Vitamins A, D, E, and K are fat-soluble; Vitamin K is required for synthesis of clotting factors.'
+        },
+        {
+          topic: 'Infant Feeding Safety',
+          prompt: 'Why is honey strictly avoided for infants under 12 months of age?',
+          answer: 'Risk of infant botulism from Clostridium botulinum spores',
+          distractors: [
+            'Excessive vitamin A toxicity',
+            'Inability to digest sucrose',
+            'Risk of scurvy'
+          ],
+          explanation: 'An infant’s immature gut microbiome cannot reliably prevent ingested Clostridium botulinum spores from colonizing and producing toxin.'
+        },
+        {
+          topic: 'Electrolytes',
+          prompt: 'Which electrolyte is the primary positively charged ion (cation) inside body cells (intracellular fluid)?',
+          answer: 'Potassium (K+)',
+          distractors: ['Sodium (Na+)', 'Chloride (Cl-)', 'Iodine'],
+          explanation: 'Potassium is the major intracellular cation, whereas sodium is the major extracellular cation.'
+        },
+        {
+          topic: 'Digestion & Absorption',
+          prompt: 'What is the primary role of bile in fat digestion?',
+          answer: 'Emulsifying large fat droplets into smaller droplets to increase surface area for lipase enzymes',
+          distractors: [
+            'Breaking proteins directly into amino acids in the mouth',
+            'Absorbing water in the esophagus',
+            'Converting starch into glycogen in saliva'
+          ],
+          explanation: 'Bile emulsifies lipids so pancreatic lipase can digest fats more efficiently.'
+        },
+        {
+          topic: 'Medical Nutrition Therapy',
+          prompt: 'A person with celiac disease must strictly avoid which protein found in wheat, barley, and rye?',
+          answer: 'Gluten',
+          distractors: ['Casein', 'Lactose', 'Collagen'],
+          explanation: 'Celiac disease is an immune-mediated reaction to gluten requiring a strict gluten-free diet.'
+        }
+      ],
+
+      'foundations-of-veterinary-science': [
+        {
+          topic: 'Digestive Anatomy',
+          prompt: 'Which group of animals has a four-compartment stomach consisting of the rumen, reticulum, omasum, and abomasum?',
+          answer: 'Ruminants such as cattle, sheep, and goats',
+          distractors: [
+            'Monogastric carnivores such as dogs and cats',
+            'Avian species such as chickens and ducks',
+            'Reptiles such as iguanas and turtles'
+          ],
+          explanation: 'Ruminants possess a four-chambered stomach designed for microbial fermentation of fibrous plant material.'
+        },
+        {
+          topic: 'Anatomical Directional Terms',
+          prompt: 'In veterinary anatomy, which term means closer to the tail end of the body?',
+          answer: 'Caudal',
+          distractors: ['Cranial', 'Rostral', 'Ventral'],
+          explanation: 'Caudal means toward the tail; cranial means toward the head; rostral means toward the nose/tip of the face; ventral means belly side.'
+        },
+        {
+          topic: 'Zoonoses & Safety',
+          prompt: 'Which precaution best protects a veterinary assistant when handling a fearful, injured cat in an exam room?',
+          answer: 'Read body language cues early, use calm low-stress restraint appropriate to the animal, and protect hands/face from bites and scratches',
+          distractors: [
+            'Corner the cat with loud sudden movements to assert dominance',
+            'Ignore pinned ears or tail lashing until the cat bites',
+            'Wrap a tight tourniquet around the cat’s neck to hold it still'
+          ],
+          explanation: 'Observing fear/aggression signals and using safe, humane restraint prevents bites, scratches, and escalating stress.'
+        },
+        {
+          topic: 'Clinical Assessment',
+          prompt: 'Healthy mucous membranes (such as gums in a dog or cat) are typically described as:',
+          answer: 'Moist and pink',
+          distractors: ['Pale/white or cyanotic (bluish) and tacky/dry', 'Bright neon yellow with no moisture', 'Black and leathery'],
+          explanation: 'Pale, gray, or blue mucous membranes can indicate poor perfusion, anemia, shock, or low oxygen.'
+        }
+      ],
+
+      'foundations-of-pharmacy-science': [
+        {
+          topic: 'Pharmacokinetics (ADME)',
+          prompt: 'In pharmacology, what does the "E" in ADME stand for?',
+          answer: 'Excretion (elimination of the drug and its metabolites from the body)',
+          distractors: ['Emulsification', 'Escalation', 'Equivalence'],
+          explanation: 'ADME stands for Absorption, Distribution, Metabolism, and Excretion.'
+        },
+        {
+          topic: 'Dosage Form Safety',
+          prompt: 'Why should extended-release or enteric-coated tablets generally not be crushed?',
+          answer: 'Crushing can cause rapid ("dose-dumping") release of the drug or expose stomach lining to irritating medication',
+          distractors: [
+            'Crushing converts solid tablets into sterile intravenous fluid',
+            'Crushing doubles the expiration date printed on the bottle',
+            'Crushing removes the active drug ingredient'
+          ],
+          explanation: 'Modified-release and enteric coatings control where and how fast a medication is released.'
+        },
+        {
+          topic: 'Pharmacy Roles & Safety',
+          prompt: 'Which task falls under the licensed pharmacist’s clinical scope rather than a pharmacy technician’s role?',
+          answer: 'Performing final clinical verification of prescriptions and counseling patients on drug therapy',
+          distractors: [
+            'Stocking shelves and counting tablets under supervision',
+            'Entering basic demographic information for pharmacist review',
+            'Cleaning workstations and restocking supplies'
+          ],
+          explanation: 'Pharmacists hold the PharmD degree and perform final prescription verification and patient clinical counseling.'
+        },
+        {
+          topic: 'Error Prevention',
+          prompt: 'What is a key safeguard against look-alike/sound-alike (LASA) medication errors?',
+          answer: 'Checking both the generic and brand names, reading the strength carefully, and using tall-man lettering or shelf alerts when required',
+          distractors: [
+            'Relying only on bottle cap color or approximate pill size',
+            'Guessing the strength if the label is partially worn',
+            'Dispensing from memory without reading the label'
+          ],
+          explanation: 'Similar-sounding or similar-looking drug names require careful name and strength verification every time.'
+        }
+      ],
+
+      'public-health': [
+        {
+          topic: 'Levels of Prevention',
+          prompt: 'A community health team organizes a childhood immunization clinic to stop measles before any cases occur. Which level of prevention is this?',
+          answer: 'Primary prevention',
+          distractors: ['Tertiary prevention', 'Quaternary rehabilitation', 'Post-mortem surveillance'],
+          explanation: 'Primary prevention aims to prevent disease or injury before it ever occurs (e.g., vaccinations).'
+        },
+        {
+          topic: 'Levels of Prevention',
+          prompt: 'Offering routine screening tests to detect a condition early in people who have no symptoms yet is an example of:',
+          answer: 'Secondary prevention',
+          distractors: ['Primary prevention', 'Tertiary prevention', 'Primitive prevention'],
+          explanation: 'Secondary prevention focuses on early detection and prompt intervention to slow or halt disease progression.'
+        },
+        {
+          topic: 'Fact-Checking Health Claims',
+          prompt: 'When evaluating a viral social media post claiming a single kitchen spice cures an infection overnight, which evaluation step is strongest?',
+          answer: 'Check whether credible public health agencies and peer-reviewed clinical evidence support the claim, and watch for sensationalism or missing evidence',
+          distractors: [
+            'Share it immediately if it has many likes and emotional language',
+            'Assume any post with a dramatic before-and-after photo is clinically proven',
+            'Ignore source credentials because personal stories always equal proof'
+          ],
+          explanation: 'Reliable health fact-checking relies on authoritative public health bodies and scientific evidence rather than viral engagement.'
+        }
+      ],
+
+      'extemporaneous-health-poster': [
+        {
+          topic: 'Poster Design & Timing',
+          prompt: 'During Extemporaneous Health Poster, why is sketching a light pencil layout and hierarchy before using markers or permanent media important?',
+          answer: 'It ensures a clear focal point, readable spacing, and balanced layout without cramping or running out of room',
+          distractors: [
+            'Because judges only grade pencil outlines and ignore final lettering',
+            'To make the poster as small as possible',
+            'So you can skip checking spelling at the end'
+          ],
+          explanation: 'Planning layout and visual hierarchy early prevents crowding, improves legibility, and keeps the core message clear.'
+        },
+        {
+          topic: 'Visual Communication',
+          prompt: 'Which design choice makes a competitive health poster easier to read from a distance?',
+          answer: 'Strong contrast between text/graphics and background, concise phrasing, and clear headings',
+          distractors: [
+            'Tiny dense paragraphs in low-contrast colors across the entire board',
+            'Cluttering every inch with unrelated clip art',
+            'Using five clashing font styles with no visual hierarchy'
+          ],
+          explanation: 'High contrast, clear hierarchy, and concise key points make posters readable and memorable.'
+        }
+      ],
+
+      'foundations-of-healthy-living': [
+        {
+          topic: 'Nutrition Labels',
+          prompt: 'A nutrition label lists 150 calories per serving and 2 servings per container. If a person eats the entire container, how many calories and how much of the daily value do they consume?',
+          answer: '300 calories and 2 servings (2× the listed %DV per serving)',
+          distractors: [
+            '150 calories and 1 serving',
+            '75 calories and 0.5 servings',
+            '300 calories and half the listed %DV'
+          ],
+          explanation: 'All nutrition values on a label apply to one serving, so eating 2 servings doubles the calories and nutrient amounts.'
+        },
+        {
+          topic: 'Youth Sports & Burnout',
+          prompt: 'Why do health and sports-medicine guidelines caution against intense single-sport specialization at a young age?',
+          answer: 'It increases the risk of repetitive overuse injuries, physical fatigue, and psychological burnout',
+          distractors: [
+            'It guarantees immunity from all sprains and fractures',
+            'It eliminates the need for warm-ups or rest days',
+            'It prevents athletes from learning coordination'
+          ],
+          explanation: 'Early intense single-sport specialization raises overuse injury and burnout risks compared to varied movement and rest.'
+        },
+        {
+          topic: 'Metabolic Health',
+          prompt: 'Which combination of habits best supports healthy insulin sensitivity over time?',
+          answer: 'Regular physical activity, balanced nutrition rich in fiber/whole foods, adequate sleep, and healthy weight management',
+          distractors: [
+            'Complete inactivity and constant high-sugar beverages',
+            'Skipping all meals followed by extreme bingeing',
+            'Chronic sleep deprivation alone'
+          ],
+          explanation: 'Muscle contraction during physical activity, balanced diet quality, and sleep support healthy insulin sensitivity.'
+        }
+      ],
+
+      'prepared-speaking': [
+        {
+          topic: 'Speech Structure',
+          prompt: 'In Prepared Speaking on the topic "Redefine the Standard," what makes the introduction most effective?',
+          answer: 'An engaging hook connected to a clear thesis statement that previews your main points',
+          distractors: [
+            'Apologizing for nervousness and reading notes word-for-word without looking up',
+            'Starting in the middle of your third point with no thesis',
+            'Listing random unrelated facts for two minutes'
+          ],
+          explanation: 'A strong opening hooks the audience and establishes a clear thesis and roadmap.'
+        },
+        {
+          topic: 'Time Management & Delivery',
+          prompt: 'For a 5-minute maximum speech, what is the best pacing goal during practice?',
+          answer: 'Aiming to finish comfortably within the time limit (around 4 to 4.5 minutes) with clear articulation and purposeful pauses',
+          distractors: [
+            'Speaking as fast as humanly possible to pack in extra words',
+            'Relying on "um" and "uh" to fill every pause',
+            'Ignoring time limits because judges do not track time'
+          ],
+          explanation: 'Practicing with a timer ensures you stay under the maximum time cap while speaking clearly and deliberately.'
+        }
+      ],
+
+      'speaking-skills': [
+        {
+          topic: 'Speech Delivery',
+          prompt: 'In Speaking Skills (IDEA), how can a speaker make transitions between main ideas clearer and calmer?',
+          answer: 'Use a brief pause and a clear signpost phrase before introducing the next point',
+          distractors: [
+            'Speed up and drop your voice to a whisper between sections',
+            'Turn your back to the judges while flipping pages',
+            'Repeat the same sentence five times between points'
+          ],
+          explanation: 'Brief pauses and clear transitions help listeners follow the structure of your speech.'
+        },
+        {
+          topic: 'Thesis & Examples',
+          prompt: 'When addressing "Redefine the Standard," why is pairing a claim with a concrete example effective?',
+          answer: 'It grounds an abstract idea in real-world meaning that the audience can easily picture',
+          distractors: [
+            'Because examples replace the need to state your main point',
+            'Because judges prefer vague generalizations over concrete details',
+            'To lengthen the speech without adding clarity'
+          ],
+          explanation: 'Concrete examples make central ideas relatable, memorable, and persuasive.'
+        }
+      ],
+
+      'dynamic-decisions': [
+        {
+          topic: 'Structured Decision Making',
+          prompt: 'When a Dynamic Decisions team evaluates three solutions to a school or community health problem, what is the most objective way to choose?',
+          answer: 'Compare each option against explicit criteria (such as feasibility, cost, safety/risks, and community impact) and explain trade-offs',
+          distractors: [
+            'Pick whichever idea sounds flashiest without checking cost or feasibility',
+            'Let one teammate decide silently without reviewing alternatives',
+            'Ignore potential downsides so the plan sounds overly simple'
+          ],
+          explanation: 'Strong decision-making weighs options against clear criteria and acknowledges trade-offs and limitations.'
+        },
+        {
+          topic: 'Team Presentation',
+          prompt: 'During the 5-minute Round 2 presentation in Dynamic Decisions, what is expected of team members?',
+          answer: 'All team members should participate smoothly, address the prompt directly, and present a cohesive action plan',
+          distractors: [
+            'Only one member should speak while the others stand silently',
+            'Spend the entire time debating rules instead of solving the scenario',
+            'Bring prohibited props onto the stage'
+          ],
+          explanation: 'Collaborative delivery with clear roles and a practical solution reflects teamwork event standards.'
+        }
+      ],
+
+      'exploring-medical-innovation': [
+        {
+          topic: 'Evaluating Innovations',
+          prompt: 'A balanced Exploring Medical Innovation presentation on a medical device or technology should include:',
+          answer: 'How it works/background, clinical benefits, limitations/risks, cost or training needs, and healthcare career connections',
+          distractors: [
+            'Only marketing slogans with no mention of limitations or cost',
+            'A fictional gadget that does not exist',
+            'Unapproved hazardous chemicals on the display table'
+          ],
+          explanation: 'Thorough research examines both benefits and practical limitations such as cost, access, and training.'
+        },
+        {
+          topic: 'Exhibit Safety',
+          prompt: 'For physical exhibits in Exploring Medical Innovation, what safety/power rule applies?',
+          answer: 'Follow size limits, use battery power only (no wall/AC electrical cords), and exclude hazardous materials',
+          distractors: [
+            'Plug extension cords into wall outlets whenever convenient',
+            'Bring flammable or biohazardous materials to demonstrate realism',
+            'Ignore footprint limits if the display is tall'
+          ],
+          explanation: 'Adhering to footprint, battery-only power, and safety rules prevents disqualifications or hazards.'
+        }
+      ],
+
+      'foundations-of-hosa-bowl': [
+        {
+          topic: 'Buzzer Round Protocol',
+          prompt: 'During a HOSA Bowl buzzer round, a competitor hits the buzzer before the moderator finishes reading the question and is recognized. What must they do?',
+          answer: 'Answer promptly and clearly once recognized without conferring with teammates during the response',
+          distractors: [
+            'Ask teammates for the answer out loud before speaking',
+            'Wait silently for 30 seconds after being called on',
+            'Answer without waiting for recognition'
+          ],
+          explanation: 'Only the recognized competitor who buzzed in may answer, and teamwork rules prohibit conferring during an active answer.'
+        },
+        {
+          topic: 'HOSA & Health Knowledge',
+          prompt: 'Which topics are tested in Foundations of HOSA Bowl?',
+          answer: 'Foundational health science/anatomy/wellness concepts as well as HOSA history, organization, and competitive event knowledge',
+          distractors: [
+            'Only advanced surgical residency board questions',
+            'Unrelated video game trivia',
+            'Only school lunch menus'
+          ],
+          explanation: 'HOSA Bowl combines health science knowledge with HOSA organizational and competitive event awareness.'
+        }
+      ],
+
+      'health-career-display': [
+        {
+          topic: 'Display & Presentation',
+          prompt: 'In Health Career Display, what is a key requirement for the team presentation?',
+          answer: 'Both team members actively present clear information on the chosen career—covering education, duties, outlook, and takeaways—within 5 minutes',
+          distractors: [
+            'One partner does all the talking while the other hides behind the board',
+            'Plug the display into an electrical outlet for lighting',
+            'Read directly off a 50-slide deck'
+          ],
+          explanation: 'Both teammates should participate in presenting accurate career facts clearly within the time limit.'
+        },
+        {
+          topic: 'Display Constraints',
+          prompt: 'Which rule applies to a Health Career Display physical setup?',
+          answer: 'Stay within maximum dimensions (48" W × 24" D × 36" H) with no electricity or batteries',
+          distractors: [
+            'Attach battery-powered LED strips and a power bank',
+            'Exceed height limits as long as the base is narrow',
+            'Include live animals on the table'
+          ],
+          explanation: 'Health Career Display has strict footprint limits and prohibits electricity or batteries.'
+        }
+      ],
+
+      'health-education': [
+        {
+          topic: 'Lesson Planning & Evaluation',
+          prompt: 'In Health Education, why is collecting evaluation data from the target audience after teaching the lesson essential?',
+          answer: 'It shows whether learners met the stated objectives and helps measure lesson effectiveness',
+          distractors: [
+            'Because you do not need objectives before teaching',
+            'To replace teaching the lesson altogether',
+            'So you can skip documenting results in the portfolio'
+          ],
+          explanation: 'Evaluating audience learning connects lesson objectives to actual outcomes.'
+        },
+        {
+          topic: 'Portfolio & Delivery',
+          prompt: 'A strong Health Education entry aligns which three components?',
+          answer: 'Clear learning objectives, an age-appropriate teaching session with a real audience, and evaluation results summarized in the portfolio and 5-minute presentation',
+          distractors: [
+            'A lesson plan with no audience and no evaluation',
+            'A 10-minute speech with no connection to the portfolio',
+            'A random topic unrelated to health education'
+          ],
+          explanation: 'Cohesion across objectives, delivery, evaluation, portfolio, and presentation is central to Health Education.'
+        }
+      ]
+    };
+
+    function buildAnalyticalQuestionsFromGuide(ev) {
+      const sg = ev.studyGuide || {};
+      const items = [];
+
+      const addAnalytical = (topic, prompt, answer, distractors, explanation) => {
+        if (!prompt || !answer || answer.length < 4) return;
+        items.push({
+          topic,
+          prompt,
+          answer,
+          distractors: (distractors || []).filter((d) => d && normalizeKey(d) !== normalizeKey(answer)),
+          explanation: explanation || answer
+        });
+      };
+
+      const allStatements = EVENTS.flatMap((other) => {
+        const oSg = other.studyGuide || {};
+        const list = [];
+        (oSg.domains || []).forEach((d) => {
+          if (typeof d === 'string') {
+            const parts = d.split(':');
+            if (parts[1]) list.push(...parts[1].split(';').map((s) => s.trim()).filter((s) => s.length > 18));
+          } else if (d.detail) {
+            list.push(...d.detail.split(/\.|;/).map((s) => s.trim()).filter((s) => s.length > 18));
+          }
+        });
+        (oSg.keyConcepts || []).forEach((k) => {
+          const parts = k.split(':');
+          if (parts[1]) list.push(...parts[1].split(';').map((s) => s.trim()).filter((s) => s.length > 18));
+        });
+        return list;
+      });
+
+      const pickDistractors = (correctText, count = 3) => {
+        const out = [];
+        for (const cand of shuffleArray(allStatements)) {
+          if (out.length >= count) break;
+          if (normalizeKey(cand) !== normalizeKey(correctText) && !out.some((x) => normalizeKey(x) === normalizeKey(cand))) {
+            out.push(cand);
+          }
+        }
+        return out;
+      };
+
+      (sg.domains || []).forEach((d) => {
+        if (typeof d === 'string') {
+          const idx = d.indexOf(':');
+          const dName = idx > -1 ? d.slice(0, idx).trim() : 'Core Concept';
+          const body = idx > -1 ? d.slice(idx + 1).trim() : d;
+          body.split(';').map((s) => s.trim()).filter((s) => s.length > 12).forEach((clause) => {
+            const cleanClause = clause.replace(/\.$/, '');
+            const conceptLabel = cleanClause.split('(')[0].trim();
+            addAnalytical(
+              dName,
+              `In ${ev.title} (${dName}), which statement accurately describes ${conceptLabel}?`,
+              cleanClause,
+              pickDistractors(cleanClause, 3),
+              `${dName}: ${cleanClause}.`
+            );
+          });
+        } else if (d.detail) {
+          d.detail.split(/\.\s*|;\s*/).map((s) => s.trim()).filter((s) => s.length > 16).forEach((clause) => {
+            const cleanClause = clause.replace(/\.$/, '');
+            addAnalytical(
+              d.name,
+              `Which statement is accurate regarding ${d.name} in ${ev.title}?`,
+              cleanClause,
+              pickDistractors(cleanClause, 3),
+              `${d.name}: ${cleanClause}.`
+            );
+          });
+        }
+      });
+
+      (sg.books || []).forEach((b) => {
+        const bTitle = b.title.split(':')[0].trim();
+        (b.points || []).forEach((pt) => {
+          const idx = pt.indexOf(':');
+          if (idx > 0) {
+            const label = pt.slice(0, idx).trim();
+            const detail = pt.slice(idx + 1).trim().replace(/\.$/, '');
+            addAnalytical(
+              bTitle,
+              `Based on "${bTitle}", what key principle applies to ${label}?`,
+              detail,
+              pickDistractors(detail, 3),
+              `${bTitle} — ${label}: ${detail}.`
+            );
+          }
+        });
+      });
+
+      (sg.keyConcepts || []).forEach((kc) => {
+        const idx = kc.indexOf(':');
+        const kName = idx > -1 ? kc.slice(0, idx).trim() : 'Event Guideline';
+        const body = idx > -1 ? kc.slice(idx + 1).trim() : kc;
+        body.split(';').map((s) => s.trim()).filter((s) => s.length > 14).forEach((clause) => {
+          const cleanClause = clause.replace(/\.$/, '');
+          addAnalytical(
+            kName,
+            `For ${ev.title} (${kName}), which guideline should a competitor follow?`,
+            cleanClause,
+            pickDistractors(cleanClause, 3),
+            `${kName}: ${cleanClause}.`
+          );
+        });
+      });
+
+      (sg.careerPathways || []).forEach((cp) => {
+        cp.roles.split(',').map((r) => r.trim()).filter((r) => r.length > 3).forEach((role) => {
+          addAnalytical(
+            cp.pathway,
+            `A student researching "${role}" for Health Career Exploration is exploring which healthcare pathway?`,
+            cp.pathway,
+            ['Therapeutic Services', 'Diagnostic Services', 'Health Informatics & Health Information', 'Support Services', 'Biotechnology Research & Development'].filter((p) => p !== cp.pathway).slice(0, 3),
+            `${role} is categorized under ${cp.pathway}.`
+          );
+        });
+      });
+
+      (sg.prefixes || []).forEach(([p, meaning, ex, def], i) => {
+        if (i % 2 === 0) {
+          addAnalytical(
+            'Prefix Analysis',
+            `In the medical term "${ex.split('/')[0].trim()}", what does the prefix "${p}" contribute to the meaning?`,
+            `${meaning} — ${def}`,
+            [
+              'Excessive fluid accumulation inside a joint cavity',
+              'Surgical fusion of two adjacent vertebrae',
+              'Visual examination of the large intestine using a scope'
+            ],
+            `"${ex}" uses "${p}" (${meaning}): ${def}.`
+          );
+        } else {
+          addAnalytical(
+            'Meaning to Prefix',
+            `Which prefix corresponds to the meaning "${meaning}"?`,
+            p,
+            ['anti-', 'brady-', 'hyper-', 'hypo-', 'sub-', 'tachy-', 'epi-', 'peri-'].filter((x) => x !== p).slice(0, 3),
+            `Prefix "${p}" means ${meaning} (example: ${ex}).`
+          );
+        }
+      });
+
+      (sg.suffixes || []).forEach(([s, meaning, ex, def], i) => {
+        if (i % 2 === 0) {
+          addAnalytical(
+            'Suffix Analysis',
+            `In the term "${ex.split('/')[0].trim()}", what does the suffix "${s}" mean?`,
+            `${meaning} — ${def}`,
+            [
+              'Presence of abnormal stones inside the gallbladder',
+              'Normal unlabored breathing at rest',
+              'Surgical removal of the vermiform appendix'
+            ],
+            `"${ex}" uses "${s}" (${meaning}): ${def}.`
+          );
+        } else {
+          addAnalytical(
+            'Meaning to Suffix',
+            `Which suffix means "${meaning}"?`,
+            s,
+            ['-itis', '-ectomy', '-megaly', '-algia', '-osis', '-pathy', '-scopy', '-lysis'].filter((x) => x !== s).slice(0, 3),
+            `Suffix "${s}" means ${meaning} (example: ${ex}).`
+          );
+        }
+      });
+
+      (sg.roots || []).forEach(([sys, r, meaning, ex]) => {
+        const firstRoot = r.split(',')[0].trim();
+        addAnalytical(
+          sys,
+          `In the ${sys} system, what anatomical structure or concept does the combining form "${firstRoot}" represent?`,
+          `${meaning} (e.g., ${ex})`,
+          [
+            'Sweat glands and hair follicles of the scalp (e.g., alopecia)',
+            'Bone marrow and vertebral discs (e.g., spondylolisthesis)',
+            'Salivary glands and taste buds (e.g., sialolithiasis)'
+          ],
+          `${firstRoot} (${sys}) refers to ${meaning} — ${ex}.`
+        );
+      });
+
+      return items;
+    }
+
+    function generate50QuestionsForEvent(ev) {
+      const curated = (RIGOROUS_EVENT_BANKS[ev.id] || []).map((q) => ({
+        topic: q.topic,
+        prompt: q.prompt,
+        answer: q.answer,
+        distractors: q.distractors,
+        explanation: q.explanation
+      }));
+
+      const analytical = buildAnalyticalQuestionsFromGuide(ev);
+
+      const localAnswers = shuffleArray([
+        ...curated.map((c) => c.answer),
+        ...analytical.map((a) => a.answer)
+      ]);
+      const globalAnswers = shuffleArray(
+        EVENTS.filter((o) => o.id !== ev.id).flatMap((o) => [
+          ...(RIGOROUS_EVENT_BANKS[o.id] || []).map((q) => q.answer),
+          ...buildAnalyticalQuestionsFromGuide(o).map((a) => a.answer)
+        ])
+      );
+
+      const combined = [...curated, ...shuffleArray(analytical)];
+      const uniqueQuestions = [];
+      const seenPrompts = new Set();
+
+      for (const item of combined) {
+        if (uniqueQuestions.length >= MAX_EXAM_QUESTIONS) break;
+        const pKey = normalizeKey(item.prompt);
+        if (!pKey || seenPrompts.has(pKey)) continue;
+        seenPrompts.add(pKey);
+
+        const distractors = [];
+        for (const d of (item.distractors || [])) {
+          if (distractors.length >= 3) break;
+          if (normalizeKey(d) !== normalizeKey(item.answer) && !distractors.some((x) => normalizeKey(x) === normalizeKey(d))) {
+            distractors.push(d);
+          }
+        }
+        for (const cand of [...localAnswers, ...globalAnswers]) {
+          if (distractors.length >= 3) break;
+          if (normalizeKey(cand) !== normalizeKey(item.answer) && !distractors.some((x) => normalizeKey(x) === normalizeKey(cand))) {
+            distractors.push(cand);
+          }
+        }
+        if (distractors.length < 3) continue;
+
+        const options = shuffleArray([item.answer, ...distractors.slice(0, 3)]);
+        uniqueQuestions.push({
+          number: uniqueQuestions.length + 1,
+          topic: item.topic,
+          prompt: item.prompt,
+          options,
+          answerIndex: options.indexOf(item.answer),
+          explanation: item.explanation
+        });
+      }
+
+      const supplementalBank = [
+        ...buildMedicalMathRigorousBank(),
+        ...(RIGOROUS_EVENT_BANKS['life-threatening-situations'] || []),
+        ...(RIGOROUS_EVENT_BANKS['foundations-of-medical-terminology'] || []),
+        ...(RIGOROUS_EVENT_BANKS['foundations-of-nutrition'] || []),
+        ...(RIGOROUS_EVENT_BANKS['foundations-of-medical-reading'] || []),
+        ...(RIGOROUS_EVENT_BANKS['health-career-exploration'] || []),
+        ...(RIGOROUS_EVENT_BANKS['foundations-of-veterinary-science'] || []),
+        ...(RIGOROUS_EVENT_BANKS['foundations-of-pharmacy-science'] || [])
+      ];
+
+      for (const item of shuffleArray(supplementalBank)) {
+        if (uniqueQuestions.length >= MAX_EXAM_QUESTIONS) break;
+        const pKey = normalizeKey(item.prompt);
+        if (!pKey || seenPrompts.has(pKey)) continue;
+        seenPrompts.add(pKey);
+
+        const distractors = [];
+        for (const d of (item.distractors || [])) {
+          if (distractors.length >= 3) break;
+          if (normalizeKey(d) !== normalizeKey(item.answer) && !distractors.some((x) => normalizeKey(x) === normalizeKey(d))) {
+            distractors.push(d);
+          }
+        }
+        for (const cand of globalAnswers) {
+          if (distractors.length >= 3) break;
+          if (normalizeKey(cand) !== normalizeKey(item.answer) && !distractors.some((x) => normalizeKey(x) === normalizeKey(cand))) {
+            distractors.push(cand);
+          }
+        }
+        if (distractors.length < 3) continue;
+
+        const options = shuffleArray([item.answer, ...distractors.slice(0, 3)]);
+        uniqueQuestions.push({
+          number: uniqueQuestions.length + 1,
+          topic: `${item.topic} (CEQ Cross-Check)`,
+          prompt: item.prompt,
+          options,
+          answerIndex: options.indexOf(item.answer),
+          explanation: item.explanation
+        });
+      }
+
+      return shuffleArray(uniqueQuestions).map((q, idx) => ({
+        ...q,
+        number: idx + 1,
+        prompt: `Q${idx + 1}. ${q.prompt.replace(/^Q\d+\.\s*/, '')}`
+      }));
+    }
+
+    // =========================================================================
+    // 3. STATE MANAGEMENT & RENDERERS
+    // =========================================================================
+    const state = {
+      selectedCategoryId: 'ALL',
+      activeEventId: null,
+      activeTab: 'guide',
+      examQuestions: {},
+      examAnswers: {},
+      examSubmitted: {},
+      examFilterMode: 'ALL',
+      flashcardIndex: 0,
+      flashcardFlipped: false,
+      masteredCards: {},
+      aiTyping: false
+    };
+
+    function getOrCreateExamQuestions(ev, forceNew = false) {
+      if (forceNew || !state.examQuestions[ev.id]) {
+        state.examQuestions[ev.id] = generate50QuestionsForEvent(ev);
+      }
+      return state.examQuestions[ev.id];
+    }
+
+    function buildEventFlashcards(ev) {
+      const cards = [];
+      ev.formats.forEach((fmt, idx) => {
+        cards.push({ front: `${ev.title} — Format #${idx + 1}`, back: `${fmt}. ${ev.requiresDigitalUpload ? 'Digital upload required for CE State Qualifying event.' : 'No digital upload required for standard written qualifier.'}`, tag: 'Format' });
+      });
+      (ev.studyGuide.domains || []).forEach((d) => {
+        if (typeof d === 'string') {
+          const [head, ...rest] = d.split(':');
+          cards.push({ front: head.trim(), back: rest.join(':').trim() || d, tag: 'Domain' });
+        } else {
+          cards.push({ front: d.name, back: d.detail, tag: 'Domain' });
+        }
+      });
+      (ev.studyGuide.conversions || []).forEach((c) => {
+        const [head, ...rest] = c.split(':');
+        cards.push({ front: head.trim(), back: rest.join(':').trim() || c, tag: 'Math' });
+      });
+      (ev.studyGuide.books || []).forEach((b) => cards.push({ front: b.title, back: b.points.join(' • '), tag: 'Reading' }));
+      (ev.studyGuide.skills || []).forEach((s) => cards.push({ front: s.split('—')[0].trim(), back: s, tag: 'Skill' }));
+      (ev.studyGuide.keyConcepts || []).forEach((kc) => {
+        const [head, ...rest] = kc.split(':');
+        cards.push({ front: head.trim(), back: rest.join(':').trim() || kc, tag: 'Concept' });
+      });
+      if (!cards.length) cards.push({ front: ev.title, back: ev.summary, tag: 'Overview' });
+      return cards;
+    }
+
+    function renderPathwayFilterBar() {
+      const bar = document.getElementById('pathway-filter-bar');
+      if (!bar) return;
+      const filters = [{ id: 'ALL', name: 'All Pathways (16)' }, ...CATEGORIES.map((c) => ({ id: c.id, name: c.name }))];
+      bar.innerHTML = `<span class="text-xs font-mono uppercase tracking-wider text-muted mr-2">Pathway Filter:</span>` +
+        filters.map((f) => {
+          const active = state.selectedCategoryId === f.id;
+          return `<button type="button" onclick="selectCategoryFilter('${f.id}')" class="text-xs px-3.5 py-1.5 rounded-full border transition-all cursor-pointer ${active ? 'bg-white text-black border-white font-medium' : 'bg-surface text-subtle hover:text-white border-borderline hover:border-borderbright'}">${escapeHTML(f.name)}</button>`;
+        }).join('');
+    }
+
+    function selectCategoryFilter(catId) {
+      state.selectedCategoryId = catId;
+      renderPathwayFilterBar();
+      renderEventsMatrix();
+    }
+
+    function renderCategoriesGrid() {
+      const grid = document.getElementById('categories-grid');
+      if (!grid) return;
+      grid.innerHTML = CATEGORIES.map((cat) => {
+        const count = EVENTS.filter((e) => e.categoryId === cat.id).length;
+        const isSelected = state.selectedCategoryId === cat.id;
+        return `
+          <div onclick="selectCategoryFilter('${cat.id}'); document.getElementById('all-events-section').scrollIntoView({ behavior: 'smooth' });"
+            class="reveal-on-scroll group bg-surface hover:bg-panel border ${isSelected ? 'border-white' : 'border-borderline hover:border-borderbright'} rounded-2xl p-6 transition-all duration-300 cursor-pointer flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between text-xs font-mono text-muted">
+                <span>${escapeHTML(cat.code)}</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-panel border border-borderline text-white">${count} Events</span>
+              </div>
+              <h3 class="text-xl font-semibold text-white tracking-tight group-hover:translate-x-0.5 transition-transform">${escapeHTML(cat.name)}</h3>
+              <p class="text-sm text-subtle leading-relaxed">${escapeHTML(cat.description)}</p>
+            </div>
+            <div class="pt-3 border-t border-borderline/70 flex items-center justify-between text-xs font-mono text-muted">
+              <span>${escapeHTML(cat.digitalUploadNote)}</span>
+              <span class="text-white group-hover:translate-x-1 transition-transform">Explore →</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+      observeScrollReveals();
+    }
+
+    function renderEventsMatrix() {
+      const container = document.getElementById('events-grouped-container');
+      const searchVal = (document.getElementById('event-search-input')?.value || '').trim().toLowerCase();
+      if (!container) return;
+      const visibleCategories = CATEGORIES.filter((cat) => state.selectedCategoryId === 'ALL' || state.selectedCategoryId === cat.id);
+      let html = '';
+
+      visibleCategories.forEach((cat) => {
+        const catEvents = EVENTS.filter((ev) => {
+          if (ev.categoryId !== cat.id) return false;
+          if (!searchVal) return true;
+          return `${ev.title} ${ev.summary} ${ev.formats.join(' ')} ${cat.name}`.toLowerCase().includes(searchVal);
+        });
+        if (!catEvents.length) return;
+        html += `
+          <div class="reveal-on-scroll space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-borderline">
+              <div>
+                <h3 class="text-xl sm:text-2xl font-semibold text-white tracking-tight">${escapeHTML(cat.name)}</h3>
+                <p class="text-xs font-mono text-subtle mt-1">${escapeHTML(cat.digitalUploadNote)}</p>
+              </div>
+              <span class="text-xs font-mono uppercase tracking-wider text-muted">Click any event for study guide, practice exam & flashcards</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              ${catEvents.map((ev) => `
+                <article onclick="openEventWorkspace('${ev.id}')" class="group bg-surface hover:bg-panel border border-borderline hover:border-white/70 rounded-2xl p-6 transition-all duration-300 cursor-pointer flex flex-col justify-between gap-5">
+                  <div class="space-y-3">
+                    <div class="flex items-start justify-between gap-3">
+                      <span class="text-[11px] font-mono uppercase tracking-widest text-muted">${escapeHTML(cat.name)}</span>
+                      ${ev.requiresDigitalUpload
+                        ? `<span class="shrink-0 text-[10px] font-mono uppercase tracking-wider bg-white text-black font-semibold px-2.5 py-0.5 rounded-full">Digital Upload Req</span>`
+                        : `<span class="shrink-0 text-[10px] font-mono uppercase tracking-wider bg-panel border border-borderline text-subtle px-2.5 py-0.5 rounded-full">Guidelines</span>`
+                      }
+                    </div>
+                    <h4 class="text-lg sm:text-xl font-semibold text-white tracking-tight group-hover:underline underline-offset-4">${escapeHTML(ev.title)}</h4>
+                    <p class="text-xs sm:text-sm text-subtle leading-relaxed">${escapeHTML(ev.summary)}</p>
+                    <div class="pt-2 flex flex-wrap gap-1.5">
+                      ${ev.formats.map((fmt) => `<span class="text-[11px] font-mono bg-black border border-borderline text-neutral-200 px-2.5 py-1 rounded-lg">${escapeHTML(fmt)}</span>`).join('')}
+                    </div>
+                  </div>
+                  <div class="pt-4 border-t border-borderline/70 flex items-center justify-between text-xs font-mono text-subtle group-hover:text-white">
+                    <span>Study Guide • Practice Exam • Flashcards</span>
+                    <span>Open →</span>
+                  </div>
+                </article>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      });
+
+      container.innerHTML = html || `<div class="bg-surface border border-borderline rounded-2xl p-10 text-center space-y-3"><p class="text-base font-medium text-white">No matching events found</p></div>`;
+      observeScrollReveals();
+    }
+
+    function openEventWorkspace(eventId) {
+      const ev = EVENTS.find((item) => item.id === eventId);
+      if (!ev) return;
+      state.activeEventId = eventId;
+      state.activeTab = 'guide';
+      state.flashcardIndex = 0;
+      state.flashcardFlipped = false;
+      state.examFilterMode = 'ALL';
+
+      const workspace = document.getElementById('event-workspace');
+      workspace.classList.remove('hidden');
+      document.getElementById('workspace-category-badge').textContent = ev.categoryName;
+      const uploadBadge = document.getElementById('workspace-upload-badge');
+      uploadBadge.classList.toggle('hidden', !ev.requiresDigitalUpload);
+      if (ev.requiresDigitalUpload) uploadBadge.textContent = '**Digital Upload required for CE State Qualifying event';
+
+      document.getElementById('workspace-event-title').textContent = ev.title;
+      document.getElementById('workspace-event-summary').textContent = ev.summary;
+      document.getElementById('workspace-format-pills').innerHTML = ev.formats.map((fmt) => `<span class="text-xs font-mono bg-panel border border-borderbright text-white px-3 py-1.5 rounded-xl">${escapeHTML(fmt)}</span>`).join('');
+      switchWorkspaceTab('guide');
+      workspace.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function closeEventWorkspace() {
+      state.activeEventId = null;
+      document.getElementById('event-workspace').classList.add('hidden');
+      document.getElementById('all-events-section').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetToOverview(e, targetId) {
+      if (e) e.preventDefault();
+      state.activeEventId = null;
+      document.getElementById('event-workspace').classList.add('hidden');
+      if (targetId) document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth' });
+      else window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchWorkspaceTab(tabName) {
+      state.activeTab = tabName;
+      ['guide', 'exam', 'flashcards'].forEach((key) => {
+        const isActive = key === tabName;
+        document.getElementById(`tab-btn-${key}`).className = `workspace-tab-btn px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all cursor-pointer ${isActive ? 'bg-white text-black' : 'bg-panel text-subtle hover:text-white border border-borderline'}`;
+        document.getElementById(`tab-panel-${key}`).classList.toggle('hidden', !isActive);
+      });
+      const ev = EVENTS.find((item) => item.id === state.activeEventId);
+      if (!ev) return;
+      if (tabName === 'guide') renderStudyGuideTab(ev);
+      else if (tabName === 'exam') renderExamTab(ev);
+      else if (tabName === 'flashcards') renderFlashcardsTab(ev);
+    }
+
+    function renderStudyGuideTab(ev) {
+      const panel = document.getElementById('tab-panel-guide');
+      const sg = ev.studyGuide;
+      let html = '';
+
+      if (sg.overview?.length) {
+        html += `<div class="bg-black border border-borderline rounded-2xl p-6 space-y-4"><div class="flex items-center justify-between"><h3 class="text-lg font-semibold text-white">1. Official 2026–2027 Event Rules & Format</h3><span class="text-xs font-mono text-muted">Guidelines</span></div><ul class="space-y-2.5 text-sm text-subtle leading-relaxed list-disc pl-5">${sg.overview.map((item) => `<li>${escapeHTML(item)}</li>`).join('')}</ul></div>`;
+      }
+      if (sg.domains?.length) {
+        html += `<div class="bg-black border border-borderline rounded-2xl p-6 space-y-4"><h3 class="text-lg font-semibold text-white">2. Core Topics & Content Guide</h3><div class="grid grid-cols-1 md:grid-cols-2 gap-4">${sg.domains.map((d) => {
+          if (typeof d === 'string') {
+            const idx = d.indexOf(':');
+            return `<div class="bg-surface border border-borderline rounded-xl p-4 space-y-1.5"><div class="text-sm font-semibold text-white">${escapeHTML(idx > -1 ? d.slice(0, idx) : 'Topic')}</div><p class="text-xs sm:text-sm text-subtle leading-relaxed">${escapeHTML(idx > -1 ? d.slice(idx + 1).trim() : d)}</p></div>`;
+          }
+          return `<div class="bg-surface border border-borderline rounded-xl p-4 space-y-1.5"><div class="text-sm font-semibold text-white">${escapeHTML(d.name)}</div><p class="text-xs sm:text-sm text-subtle leading-relaxed">${escapeHTML(d.detail)}</p></div>`;
+        }).join('')}</div></div>`;
+      }
+      if (sg.books?.length) {
+        html += `<div class="bg-black border border-borderline rounded-2xl p-6 space-y-4"><h3 class="text-lg font-semibold text-white">2. Assigned 2026–2027 Books</h3><div class="space-y-4">${sg.books.map((b) => `<div class="bg-surface border border-borderline rounded-xl p-5 space-y-2.5"><h4 class="text-base font-semibold text-white">${escapeHTML(b.title)}</h4><ul class="space-y-2 text-xs sm:text-sm text-subtle leading-relaxed list-disc pl-5">${b.points.map((pt) => `<li>${escapeHTML(pt)}</li>`).join('')}</ul></div>`).join('')}</div></div>`;
+      }
+      if (sg.conversions?.length) {
+        html += `<div class="bg-black border border-borderline rounded-2xl p-6 space-y-4"><h3 class="text-lg font-semibold text-white">2. Conversions & Formulas</h3><div class="space-y-3">${sg.conversions.map((c) => `<div class="bg-surface border border-borderline rounded-xl p-4 text-xs sm:text-sm text-subtle leading-relaxed">${escapeHTML(c)}</div>`).join('')}</div></div>`;
+      }
+      if (sg.skills?.length) {
+        html += `<div class="bg-black border border-borderline rounded-2xl p-6 space-y-4"><h3 class="text-lg font-semibold text-white">3. Round Two Skills</h3><ul class="space-y-2.5 text-sm text-subtle leading-relaxed list-disc pl-5">${sg.skills.map((s) => `<li>${escapeHTML(s)}</li>`).join('')}</ul></div>`;
+      }
+      if (sg.keyConcepts?.length) {
+        html += `<div class="bg-black border border-borderline rounded-2xl p-6 space-y-4"><h3 class="text-lg font-semibold text-white">2. Key Frameworks & Guidelines</h3><div class="space-y-3">${sg.keyConcepts.map((kc) => `<div class="bg-surface border border-borderline rounded-xl p-4 text-xs sm:text-sm text-subtle leading-relaxed">${escapeHTML(kc)}</div>`).join('')}</div></div>`;
+      }
+      if (sg.careerPathways?.length) {
+        html += `<div class="bg-black border border-borderline rounded-2xl p-6 space-y-4"><h3 class="text-lg font-semibold text-white">3. Healthcare Careers by Pathway</h3><div class="space-y-3">${sg.careerPathways.map((cp) => `<div class="bg-surface border border-borderline rounded-xl p-4 space-y-1"><div class="text-sm font-semibold text-white">${escapeHTML(cp.pathway)}</div><p class="text-xs sm:text-sm text-subtle leading-relaxed">${escapeHTML(cp.roles)}</p></div>`).join('')}</div></div>`;
+      }
+      if (sg.prefixes?.length) {
+        html += `<div class="bg-black border border-borderline rounded-2xl p-6 space-y-4"><div class="flex flex-wrap items-center justify-between gap-2"><h3 class="text-lg font-semibold text-white">Prefixes Reference (${sg.prefixes.length})</h3><input type="text" oninput="filterReferenceTable(this, 'prefixes-tbody')" placeholder="Filter prefixes..." class="bg-surface border border-borderline focus:border-white rounded-lg px-3 py-1.5 text-xs text-white placeholder-muted focus:outline-none" /></div><div class="overflow-x-auto max-h-96 overflow-y-auto border border-borderline rounded-xl"><table class="w-full text-left border-collapse text-xs sm:text-sm"><thead class="bg-panel sticky top-0 text-white font-mono text-xs uppercase"><tr><th class="p-3 border-b border-borderline">Prefix</th><th class="p-3 border-b border-borderline">Meaning</th><th class="p-3 border-b border-borderline">Example</th><th class="p-3 border-b border-borderline">Definition</th></tr></thead><tbody id="prefixes-tbody" class="divide-y divide-borderline text-subtle">${sg.prefixes.map(([p, m, ex, def]) => `<tr><td class="p-3 font-mono text-white font-medium">${escapeHTML(p)}</td><td class="p-3">${escapeHTML(m)}</td><td class="p-3 font-mono text-neutral-200">${escapeHTML(ex)}</td><td class="p-3">${escapeHTML(def)}</td></tr>`).join('')}</tbody></table></div></div>`;
+      }
+      if (sg.suffixes?.length) {
+        html += `<div class="bg-black border border-borderline rounded-2xl p-6 space-y-4"><div class="flex flex-wrap items-center justify-between gap-2"><h3 class="text-lg font-semibold text-white">Suffixes Reference (${sg.suffixes.length})</h3><input type="text" oninput="filterReferenceTable(this, 'suffixes-tbody')" placeholder="Filter suffixes..." class="bg-surface border border-borderline focus:border-white rounded-lg px-3 py-1.5 text-xs text-white placeholder-muted focus:outline-none" /></div><div class="overflow-x-auto max-h-96 overflow-y-auto border border-borderline rounded-xl"><table class="w-full text-left border-collapse text-xs sm:text-sm"><thead class="bg-panel sticky top-0 text-white font-mono text-xs uppercase"><tr><th class="p-3 border-b border-borderline">Suffix</th><th class="p-3 border-b border-borderline">Meaning</th><th class="p-3 border-b border-borderline">Example</th><th class="p-3 border-b border-borderline">Definition</th></tr></thead><tbody id="suffixes-tbody" class="divide-y divide-borderline text-subtle">${sg.suffixes.map(([s, m, ex, def]) => `<tr><td class="p-3 font-mono text-white font-medium">${escapeHTML(s)}</td><td class="p-3">${escapeHTML(m)}</td><td class="p-3 font-mono text-neutral-200">${escapeHTML(ex)}</td><td class="p-3">${escapeHTML(def)}</td></tr>`).join('')}</tbody></table></div></div>`;
+      }
+      if (sg.roots?.length) {
+        html += `<div class="bg-black border border-borderline rounded-2xl p-6 space-y-4"><h3 class="text-lg font-semibold text-white">Root Words & Combining Forms</h3><div class="overflow-x-auto border border-borderline rounded-xl"><table class="w-full text-left border-collapse text-xs sm:text-sm"><thead class="bg-panel text-white font-mono text-xs uppercase"><tr><th class="p-3 border-b border-borderline">System</th><th class="p-3 border-b border-borderline">Combining Form(s)</th><th class="p-3 border-b border-borderline">Meaning</th><th class="p-3 border-b border-borderline">Example</th></tr></thead><tbody class="divide-y divide-borderline text-subtle">${sg.roots.map(([sys, r, m, ex]) => `<tr><td class="p-3 font-medium text-white">${escapeHTML(sys)}</td><td class="p-3 font-mono text-neutral-200">${escapeHTML(r)}</td><td class="p-3">${escapeHTML(m)}</td><td class="p-3">${escapeHTML(ex)}</td></tr>`).join('')}</tbody></table></div></div>`;
+      }
+      if (sg.otherTerms?.length) {
+        html += `<div class="bg-black border border-borderline rounded-2xl p-6 space-y-4"><h3 class="text-lg font-semibold text-white">Additional Terminology Rules & Look-Alikes</h3><div class="space-y-2.5 text-xs sm:text-sm text-subtle leading-relaxed">${sg.otherTerms.map((ot) => `<div class="bg-surface border border-borderline rounded-xl p-3.5">${escapeHTML(ot)}</div>`).join('')}</div></div>`;
+      }
+      if (sg.studyTips?.length) {
+        html += `<div class="bg-black border border-borderline rounded-2xl p-6 space-y-3"><h3 class="text-lg font-semibold text-white">Study Tips</h3><ul class="space-y-2 text-xs sm:text-sm text-subtle leading-relaxed list-disc pl-5">${sg.studyTips.map((tip) => `<li>${escapeHTML(tip)}</li>`).join('')}</ul></div>`;
+      }
+      panel.innerHTML = html;
+    }
+
+    function filterReferenceTable(inputEl, tbodyId) {
+      const q = inputEl.value.trim().toLowerCase();
+      const tbody = document.getElementById(tbodyId);
+      if (!tbody) return;
+      Array.from(tbody.querySelectorAll('tr')).forEach((tr) => {
+        tr.style.display = tr.textContent.toLowerCase().includes(q) ? '' : 'none';
+      });
+    }
+
+    function renderExamTab(ev) {
+      const panel = document.getElementById('tab-panel-exam');
+      const questions = getOrCreateExamQuestions(ev, false);
+      const totalQ = questions.length;
+      const userAnswers = state.examAnswers[ev.id] || {};
+      const isSubmitted = Boolean(state.examSubmitted[ev.id]);
+      const answeredCount = Object.keys(userAnswers).length;
+      const correctCount = questions.filter((q, idx) => userAnswers[idx] === q.answerIndex).length;
+      const pct = totalQ > 0 ? Math.round((correctCount / totalQ) * 100) : 0;
+
+      const filteredQuestions = questions.filter((q, idx) => {
+        if (state.examFilterMode === 'UNANSWERED') return userAnswers[idx] === undefined;
+        if (state.examFilterMode === 'INCORRECT') return userAnswers[idx] !== undefined && userAnswers[idx] !== q.answerIndex;
+        return true;
+      });
+
+      panel.innerHTML = `
+        <div class="bg-black border border-borderline rounded-2xl p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="text-xs font-mono uppercase tracking-widest text-muted">CEQ Middle School Rigorous Exam (${totalQ} Unique Questions)</div>
+            <h3 class="text-xl font-semibold text-white">${escapeHTML(ev.title)}</h3>
+            <p class="text-xs sm:text-sm text-subtle">
+              Answered: <span class="font-mono text-white">${answeredCount} / ${totalQ}</span>
+              ${isSubmitted ? ` • Score: <span class="font-mono text-white font-semibold">${correctCount} / ${totalQ} (${pct}%)</span>` : ''}
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select onchange="setExamFilter('${ev.id}', this.value)" class="bg-surface border border-borderline text-xs font-mono text-white rounded-xl px-3 py-2.5 focus:outline-none cursor-pointer">
+              <option value="ALL" ${state.examFilterMode === 'ALL' ? 'selected' : ''}>Show All (${totalQ})</option>
+              <option value="UNANSWERED" ${state.examFilterMode === 'UNANSWERED' ? 'selected' : ''}>Unanswered Only</option>
+              <option value="INCORRECT" ${state.examFilterMode === 'INCORRECT' ? 'selected' : ''}>Incorrect Only</option>
+            </select>
+            <button type="button" onclick="reshuffleExam('${ev.id}')" class="bg-panel hover:bg-elevated border border-borderline text-white text-xs sm:text-sm px-4 py-2.5 rounded-xl transition-colors cursor-pointer">Reshuffle Exam</button>
+            <button type="button" onclick="submitExam('${ev.id}')" class="bg-white text-black hover:bg-neutral-200 text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl transition-colors cursor-pointer">Grade Exam</button>
+            <button type="button" onclick="resetExam('${ev.id}')" class="bg-panel hover:bg-elevated border border-borderline text-subtle hover:text-white text-xs sm:text-sm px-4 py-2.5 rounded-xl transition-colors cursor-pointer">Clear Answers</button>
+          </div>
+        </div>
+        <div class="space-y-4">
+          ${filteredQuestions.map((q) => {
+            const qIdx = q.number - 1;
+            const chosen = userAnswers[qIdx];
+            const isCorrect = chosen === q.answerIndex;
+            return `
+              <div class="bg-black border border-borderline rounded-2xl p-5 space-y-3.5">
+                <div class="flex items-center justify-between gap-2 text-xs font-mono text-muted">
+                  <span>Question ${q.number} of ${totalQ}</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-surface border border-borderline text-subtle">${escapeHTML(q.topic)}</span>
+                </div>
+                <p class="text-sm sm:text-base font-medium text-white leading-relaxed">${escapeHTML(q.prompt)}</p>
+                <div class="space-y-2">
+                  ${q.options.map((opt, oIdx) => {
+                    const selected = chosen === oIdx;
+                    let optionStyle = 'bg-surface border-borderline text-subtle hover:border-borderbright hover:text-white';
+                    if (selected && !isSubmitted) optionStyle = 'bg-elevated border-white text-white';
+                    else if (isSubmitted) {
+                      if (oIdx === q.answerIndex) optionStyle = 'bg-white text-black border-white font-medium';
+                      else if (selected && oIdx !== q.answerIndex) optionStyle = 'bg-neutral-900 border-neutral-500 text-neutral-300 line-through';
+                    }
+                    return `<button type="button" onclick="selectExamOption('${ev.id}', ${qIdx}, ${oIdx})" class="w-full text-left p-3.5 rounded-xl border text-xs sm:text-sm transition-all flex items-start gap-3 cursor-pointer ${optionStyle}"><span class="font-mono font-semibold shrink-0">${['A', 'B', 'C', 'D'][oIdx]}.</span><span class="leading-relaxed">${escapeHTML(opt)}</span></button>`;
+                  }).join('')}
+                </div>
+                ${isSubmitted ? `<div class="pt-3 border-t border-borderline text-xs sm:text-sm leading-relaxed ${isCorrect ? 'text-white' : 'text-subtle'}"><span class="font-mono uppercase text-xs px-2 py-0.5 rounded bg-panel border border-borderline mr-2">${isCorrect ? 'Correct' : 'Explanation'}</span>${escapeHTML(q.explanation)}</div>` : ''}
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function selectExamOption(eventId, qIndex, optionIndex) {
+      if (!state.examAnswers[eventId]) state.examAnswers[eventId] = {};
+      state.examAnswers[eventId][qIndex] = optionIndex;
+      const ev = EVENTS.find((e) => e.id === eventId);
+      if (ev) renderExamTab(ev);
+    }
+    function submitExam(eventId) { state.examSubmitted[eventId] = true; const ev = EVENTS.find((e) => e.id === eventId); if (ev) renderExamTab(ev); }
+    function resetExam(eventId) { state.examAnswers[eventId] = {}; state.examSubmitted[eventId] = false; const ev = EVENTS.find((e) => e.id === eventId); if (ev) renderExamTab(ev); }
+    function reshuffleExam(eventId) { const ev = EVENTS.find((e) => e.id === eventId); if (!ev) return; getOrCreateExamQuestions(ev, true); state.examAnswers[eventId] = {}; state.examSubmitted[eventId] = false; state.examFilterMode = 'ALL'; renderExamTab(ev); }
+    function setExamFilter(eventId, mode) { state.examFilterMode = mode; const ev = EVENTS.find((e) => e.id === eventId); if (ev) renderExamTab(ev); }
+
+    function renderFlashcardsTab(ev) {
+      const panel = document.getElementById('tab-panel-flashcards');
+      const cards = buildEventFlashcards(ev);
+      if (state.flashcardIndex >= cards.length) state.flashcardIndex = 0;
+      if (state.flashcardIndex < 0) state.flashcardIndex = cards.length - 1;
+      const currentCard = cards[state.flashcardIndex];
+      const masteredMap = state.masteredCards[ev.id] || {};
+      const masteredCount = Object.values(masteredMap).filter(Boolean).length;
+      const isCurrentMastered = Boolean(masteredMap[state.flashcardIndex]);
+
+      panel.innerHTML = `
+        <div class="bg-black border border-borderline rounded-2xl p-6 space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-borderline pb-4">
+            <div><div class="text-xs font-mono uppercase tracking-widest text-muted">Interactive Study Deck</div><h3 class="text-xl font-semibold text-white">${escapeHTML(ev.title)} Flashcards</h3></div>
+            <div class="text-xs font-mono text-subtle">Card <span class="text-white">${state.flashcardIndex + 1}</span> / ${cards.length} • Mastered: <span class="text-white">${masteredCount}</span></div>
+          </div>
+          <div class="perspective-1200 max-w-2xl mx-auto">
+            <div onclick="toggleFlashcardFlip()" class="transform-style-3d relative min-h-[260px] sm:min-h-[300px] w-full cursor-pointer ${state.flashcardFlipped ? 'rotate-y-180' : ''}">
+              <div class="backface-hidden bg-surface hover:bg-panel border border-borderbright rounded-2xl p-6 sm:p-8 flex flex-col justify-between min-h-[260px] sm:min-h-[300px]">
+                <div class="flex items-center justify-between text-xs font-mono text-muted"><span>${escapeHTML(currentCard.tag)}</span><span>FRONT • CLICK TO FLIP</span></div>
+                <div class="my-auto py-4 text-center"><p class="text-lg sm:text-2xl font-semibold text-white leading-snug">${escapeHTML(currentCard.front)}</p></div>
+                <div class="text-center text-xs font-mono text-muted">Tap card to reveal answer</div>
+              </div>
+              <div class="backface-hidden rotate-y-180 bg-panel border border-white/60 rounded-2xl p-6 sm:p-8 flex flex-col justify-between min-h-[260px] sm:min-h-[300px]">
+                <div class="flex items-center justify-between text-xs font-mono text-subtle"><span>${escapeHTML(currentCard.tag)}</span><span>BACK • CLICK TO FLIP</span></div>
+                <div class="my-auto py-4 text-center"><p class="text-sm sm:text-base text-white leading-relaxed">${escapeHTML(currentCard.back)}</p></div>
+                <div class="text-center text-xs font-mono text-muted">Tap card to return to prompt</div>
+              </div>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+            <button type="button" onclick="stepFlashcard('${ev.id}', -1)" class="bg-surface hover:bg-panel border border-borderline text-white text-xs sm:text-sm px-4 py-2.5 rounded-xl transition-colors cursor-pointer">← Previous</button>
+            <button type="button" onclick="toggleFlashcardFlip()" class="bg-white text-black hover:bg-neutral-200 text-xs sm:text-sm font-medium px-5 py-2.5 rounded-xl transition-colors cursor-pointer">Flip Card</button>
+            <button type="button" onclick="toggleMasteredCard('${ev.id}', ${state.flashcardIndex})" class="border text-xs sm:text-sm px-4 py-2.5 rounded-xl transition-colors cursor-pointer ${isCurrentMastered ? 'bg-white text-black border-white font-medium' : 'bg-surface hover:bg-panel border-borderline text-subtle hover:text-white'}">${isCurrentMastered ? 'Mastered ✓' : 'Mark Mastered'}</button>
+            <button type="button" onclick="shuffleFlashcard('${ev.id}')" class="bg-surface hover:bg-panel border border-borderline text-subtle hover:text-white text-xs sm:text-sm px-4 py-2.5 rounded-xl transition-colors cursor-pointer">Random Card</button>
+            <button type="button" onclick="stepFlashcard('${ev.id}', 1)" class="bg-surface hover:bg-panel border border-borderline text-white text-xs sm:text-sm px-4 py-2.5 rounded-xl transition-colors cursor-pointer">Next →</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleFlashcardFlip() { state.flashcardFlipped = !state.flashcardFlipped; const ev = EVENTS.find((e) => e.id === state.activeEventId); if (ev) renderFlashcardsTab(ev); }
+    function stepFlashcard(eventId, delta) { const ev = EVENTS.find((e) => e.id === eventId); if (!ev) return; const total = buildEventFlashcards(ev).length; state.flashcardFlipped = false; state.flashcardIndex = (state.flashcardIndex + delta + total) % total; renderFlashcardsTab(ev); }
+    function shuffleFlashcard(eventId) { const ev = EVENTS.find((e) => e.id === eventId); if (!ev) return; const total = buildEventFlashcards(ev).length; state.flashcardFlipped = false; state.flashcardIndex = Math.floor(Math.random() * total); renderFlashcardsTab(ev); }
+    function toggleMasteredCard(eventId, index) { if (!state.masteredCards[eventId]) state.masteredCards[eventId] = {}; state.masteredCards[eventId][index] = !state.masteredCards[eventId][index]; const ev = EVENTS.find((e) => e.id === eventId); if (ev) renderFlashcardsTab(ev); }
+
+    // =========================================================================
+    // 4. HOSA AI ASSISTANT, SCROLL & WATER SURFACE
+    // =========================================================================
+    function openAIAssistant() { document.getElementById('hosa-ai-overlay').classList.remove('hidden'); document.getElementById('ai-prompt-input').focus(); }
+    function closeAIAssistant() { document.getElementById('hosa-ai-overlay').classList.add('hidden'); }
+    function sendSuggestedPrompt(promptText) { document.getElementById('ai-prompt-input').value = promptText; handleAISubmit(new Event('submit')); }
+
+    function generateHOSAIntelligenceReply(rawQuery) {
+      const q = String(rawQuery || '').toLowerCase().trim();
+      if (['hi', 'hello', 'hey', 'sup', 'yo'].includes(q)) return 'Hey there! Ask me about any of the 16 HOSA Middle School events, medical terms, dosage/unit conversions, nutrition, or emergency steps.';
+      if (q.includes('rushil') || q.includes('jilla')) return 'Rushil Jilla is credited at the bottom of this California Hosa Study Guide.';
+      if (q.includes('upload') || q.includes('digital')) return `Events requiring a digital upload for CE State Qualifying events:
+• ${EVENTS.filter((e) => e.requiresDigitalUpload).map((e) => e.title).join('
+• ')}`;
+      if (q.includes('conversion') || q.includes('math') || q.includes('dose')) return 'Desired ÷ Have × Quantity (e.g., 250 mg ÷ 125 mg × 5 mL = 10 mL). 1 kg ≈ 2.2 lb; 1 tbsp ≈ 15 mL; 1 tsp ≈ 5 mL; 1 L = 1,000 mL; °C = (°F - 32) × 5/9.';
+
+      const terms = q.split(/\s+/).filter((w) => w.length > 2);
+      const matches = EVENTS.flatMap((ev) => [
+        ...(RIGOROUS_EVENT_BANKS[ev.id] || []).map((item) => ({ title: `${ev.title} — ${item.topic}`, text: `${item.prompt} Answer: ${item.answer}. ${item.explanation}` })),
+        ...buildAnalyticalQuestionsFromGuide(ev).map((a) => ({ title: `${ev.title} — ${a.topic}`, text: `${a.prompt} Answer: ${a.answer}. ${a.explanation}` }))
+      ]).map((doc) => ({
+        doc,
+        score: terms.reduce((acc, t) => acc + (doc.title.toLowerCase().includes(t) ? 3 : 0) + (doc.text.toLowerCase().includes(t) ? 1 : 0), 0)
+      })).filter((m) => m.score > 0).sort((a, b) => b.score - a.score).slice(0, 3);
+
+      return matches.length
+        ? matches.map((m) => `${m.doc.title}
+${m.doc.text}`).join('
+
+---
+
+')
+        : `I couldn't find a direct match for "${rawQuery}". Try asking about a specific term, medication dose, nutrition rule, or event.`;
+    }
+
+    function handleAISubmit(event) {
+      event.preventDefault();
+      if (state.aiTyping) return;
+      const input = document.getElementById('ai-prompt-input');
+      const prompt = input.value.trim();
+      if (!prompt) return;
+
+      const chatBox = document.getElementById('ai-chat-messages');
+      chatBox.insertAdjacentHTML('beforeend', `<div class="bg-elevated border border-borderbright rounded-2xl p-4 ml-6 sm:ml-12 space-y-1.5"><div class="text-[11px] font-mono uppercase tracking-wider text-muted">You</div><p class="text-sm text-white leading-relaxed">${escapeHTML(prompt)}</p></div>`);
+      input.value = '';
+
+      const aiDiv = document.createElement('div');
+      aiDiv.className = 'bg-panel border border-borderline rounded-2xl p-4 mr-4 sm:mr-8 space-y-2';
+      aiDiv.innerHTML = `<div class="flex items-center justify-between text-[11px] font-mono text-muted uppercase tracking-wider"><span>HOSA Analytical Assistant</span><span>Typing</span></div><div class="text-sm text-white leading-relaxed whitespace-pre-line font-sans"><span class="ai-typed-text"></span><span class="typing-caret"></span></div>`;
+      chatBox.appendChild(aiDiv);
+
+      const fullResponse = generateHOSAIntelligenceReply(prompt);
+      const textTarget = aiDiv.querySelector('.ai-typed-text');
+      const caret = aiDiv.querySelector('.typing-caret');
+      state.aiTyping = true;
+      document.getElementById('ai-send-btn').disabled = true;
+
+      let idx = 0;
+      (function typeNext() {
+        if (idx < fullResponse.length) {
+          textTarget.textContent += fullResponse.charAt(idx++);
+          chatBox.scrollTop = chatBox.scrollHeight;
+          setTimeout(typeNext, 10);
+        } else {
+          caret?.remove();
+          state.aiTyping = false;
+          document.getElementById('ai-send-btn').disabled = false;
+        }
+      })();
+    }
+
+    let revealObserver = null;
+    function observeScrollReveals() {
+      const elements = document.querySelectorAll('.reveal-on-scroll');
+      if (!('IntersectionObserver' in window)) { elements.forEach((el) => el.classList.add('is-visible')); return; }
+      if (!revealObserver) {
+        revealObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => { if (entry.isIntersecting) { entry.target.classList.add('is-visible'); revealObserver.unobserve(entry.target); } });
+        }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+      }
+      elements.forEach((el) => { if (!el.classList.contains('is-visible')) revealObserver.observe(el); });
+    }
+
+    function initScrollProgress() {
+      const bar = document.getElementById('scroll-progress');
+      window.addEventListener('scroll', () => {
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        if (bar) bar.style.width = `${docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0}%`;
+      }, { passive: true });
+    }
+
+    function initPitchBlackWaterSurface() {
+      const canvas = document.getElementById('water-surface-canvas');
+      const reticle = document.getElementById('water-finger-reticle');
+      const ctx = canvas?.getContext('2d');
+      if (!canvas || !ctx) return;
+
+      let width = window.innerWidth, height = window.innerHeight, dpr = Math.min(window.devicePixelRatio || 1, 2);
+      function resizeCanvas() {
+        width = window.innerWidth; height = window.innerHeight; dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(width * dpr); canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+
+      const ripples = [];
+      let lastRippleTime = 0, lastAmbientPulse = 0, tick = 0;
+
+      function spawnRipple(x, y, strength = 0.65, maxRadius = 155) {
+        if (ripples.length > 60) ripples.shift();
+        ripples.push({ x, y, radius: 6, maxRadius, alpha: 0.095 * strength, lineWidth: 0.85 * strength, growth: 0.95 + strength * 0.25 });
+      }
+
+      window.addEventListener('mousemove', (e) => {
+        if (reticle) {
+          reticle.style.left = `${e.clientX}px`; reticle.style.top = `${e.clientY}px`;
+          reticle.classList.toggle('reticle-active', Boolean(e.target.closest('a, button, article, input, select')));
+        }
+        const now = performance.now();
+        if (now - lastRippleTime > 120) { spawnRipple(e.clientX, e.clientY, 0.45, 140); lastRippleTime = now; }
+      }, { passive: true });
+
+      window.addEventListener('mousedown', (e) => spawnRipple(e.clientX, e.clientY, 0.85, 190), { passive: true });
+
+      function renderFrame(now = performance.now()) {
+        tick += 0.0055;
+        if (now - lastAmbientPulse > 1900) {
+          spawnRipple(width * (0.2 + 0.6 * ((Math.sin(tick * 1.1) + 1) * 0.5)), height * (0.2 + 0.6 * ((Math.cos(tick * 0.85) + 1) * 0.5)), 0.32, 200);
+          lastAmbientPulse = now;
+        }
+        ctx.fillStyle = '#000000';
+        ctx.fillRect(0, 0, width, height);
+        for (let i = ripples.length - 1; i >= 0; i--) {
+          const r = ripples[i];
+          ctx.strokeStyle = `rgba(255, 255, 255, ${r.alpha})`;
+          ctx.lineWidth = r.lineWidth;
+          ctx.beginPath(); ctx.arc(r.x, r.y, r.radius, 0, Math.PI * 2); ctx.stroke();
+          r.radius += r.growth; r.alpha *= 0.978;
+          if (r.radius >= r.maxRadius || r.alpha <= 0.002) ripples.splice(i, 1);
+        }
+        requestAnimationFrame(renderFrame);
+      }
+      requestAnimationFrame(renderFrame);
+    }
+
+    function escapeHTML(str) {
+      return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderPathwayFilterBar();
+      renderCategoriesGrid();
+      renderEventsMatrix();
+      observeScrollReveals();
+      initScrollProgress();
+      initPitchBlackWaterSurface();
+    });
+  </script>
+</body>
+</html>
